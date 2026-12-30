@@ -84,6 +84,17 @@ header{gap:10px;height:clamp(70px,10vh,100px);margin-bottom:14px}header .hero{wi
 .sheet .pair>*{min-width:0}.sheet .pair .darkBtn{font-size:clamp(13px,3.4vw,16px);padding:0 4px}
 body[data-look=suite] .panel{border-color:#db994e;background:#533c52}body[data-look=neon]{background:radial-gradient(#353591,#101128)}body[data-look=neon] .panel{border-color:#73e7ef}body[data-look=grad] .panel{background:#563f62}
 body[data-look=gold] use[href="#a-shoe"]{filter:sepia(1) saturate(5) brightness(1.2) drop-shadow(0 0 5px gold)}
+#campusInfo,#comboFire{position:absolute;top:1.8%;z-index:1;min-height:clamp(25px,4.5vw,37px);border-radius:13px;border:1px solid currentColor;padding:2px 10px;font-size:clamp(11px,2.9vw,16px);background:#15152feb;box-shadow:0 2px #16153188;white-space:nowrap}
+#campusInfo{left:50%;transform:translateX(-50%)}#campusInfo svg{width:1.4em;height:1.4em}#comboFire{right:1.2%;color:#ffdc8d;pointer-events:none;display:flex;align-items:center}#banner{top:13%;z-index:2}
+@media(max-width:480px){#campusInfo,#comboFire{padding:2px 5px;gap:3px}#event{font-size:10px}}
+#stage.fever:after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 28px #ffad4da8,inset 0 0 0 3px #ffca63;pointer-events:none}
+.fever #comboFire{background:linear-gradient(120deg,#ffe38c,#ffaa42);border-color:#ffde8d;color:#3e2136}.fever .built .rim{stroke:#ffec90;stroke-width:6px}
+.fever #campusInfo{opacity:0;pointer-events:none}#comboFire[hidden]{display:none}
+/* 集章面板保留完整地名和目标，小屏可滚动查看旧成绩。 */
+.passport{border:1px solid #6d709b;border-radius:18px;background:#26294c;padding:12px 8px;margin-top:12px}.passport>b{color:#ffdc83}.passport small{margin-left:12px;color:#9beada}
+.seals{display:flex;gap:4px;margin:10px 0}.seal{flex:1;min-width:0;font-size:12px;flex-direction:column;gap:3px;padding:6px 0;background:#363c63;border-radius:12px;border:1px dashed #878eb6;color:#cfd2ef}.seal svg.ico{width:30px;height:30px;filter:grayscale(.95);opacity:.6}.seal.got{background:#584135;border:1px solid #ffce78;color:#ffdf95}.seal.got svg.ico{filter:none;opacity:1}#goalInfo{font-size:13px}.sealResult{font-size:14px;color:#ffda84;margin-top:5px}.nextCampus{width:100%;padding:12px 4px 4px;margin:6px auto 0;color:#92f0dd;font-size:15px}
+.sheet:has(#nextCampus) .fig{width:84px}.sheet:has(#nextCampus) .stats{margin:9px 0;line-height:1.55;padding:9px}
+#comboFire{overflow:hidden}#comboFire:after{content:"";position:absolute;bottom:0;left:0;right:0;height:3px;background:#85efef;transform:scaleX(var(--left,1));transform-origin:left}#comboFire.hot:after{background:#d64b39}
 </style>
 </head>
 <body>
@@ -188,7 +199,7 @@ body[data-look=gold] use[href="#a-shoe"]{filter:sepia(1) saturate(5) brightness(
 <div class="hud flex"><div class="flex wave"><svg class="ico" viewBox="0 0 100 100"><use href="#a-moon"/></svg>第 <span class="nums" id="wave">1</span><small id="limit">/ 5</small> 波</div><div class="health flex" title="宿舍门耐久"><svg class="ico" viewBox="0 0 100 100"><use href="#a-shield"/></svg><div class="hpbar"><i id="healthBar"></i></div><span><b class="nums" id="health">100</b><small>/100</small></span></div><div class="cash flex" title="可用金币"><svg class="ico" viewBox="0 0 100 100"><use href="#a-coin"/></svg><span class="nums" id="coins">150</span></div></div>
 <div class="stage" id="stage">
 <svg class="layer" viewBox="0 0 720 550" aria-hidden="true">
-<rect width="720" height="550" fill="url(#tile)"/>
+<g id="originalRoom"><rect width="720" height="550" fill="url(#tile)"/>
 <rect width="720" height="83" fill="url(#wall)"/><path d="M0 79H720" stroke="#272140" stroke-width="12"/><path d="M0 76H720" stroke="#996c73" stroke-width="4"/>
 <use href="#window" x="265"/>
 <g stroke="#262040" stroke-width="3"><path d="M10 0V78M710 0V78" stroke-width="12"/><path d="M29 55H157V65H29Z" fill="#b67b63"/><path d="M43 19H59V55H43Z" fill="#eb8568"/><path d="M59 10H70V55H59Z" fill="#789ac5"/><path d="M71 24H85V55H71Z" fill="#fac070"/><path d="M85 19 98 16 108 51 96 55Z" fill="#88c3af"/><use href="#plant" transform="translate(130 35) scale(.75)"/>
@@ -199,7 +210,7 @@ body[data-look=gold] use[href="#a-shoe"]{filter:sepia(1) saturate(5) brightness(
 <g class="lamp"><use href="#lamp" x="20" y="19"/><use href="#lamp" x="78" y="37"/><use href="#lamp" x="151" y="40"/><use href="#lamp" x="210" y="28"/><use href="#lamp" x="465" y="23"/><use href="#lamp" x="533" y="38"/><use href="#lamp" x="590" y="40"/><use href="#lamp" x="671" y="25"/></g>
 <rect width="720" height="550" fill="url(#shade)"/>
 <g stroke-linecap="round"><use href="#route" stroke="#2c284e" stroke-width="79" transform="translate(0 6)"/><use href="#route" stroke="#322540" stroke-width="76"/><use href="#route" stroke="#d7a078" stroke-width="69"/><use href="#route" stroke="#704f61" stroke-width="62"/><use href="#route" stroke="url(#road)" stroke-width="57"/><use href="#route" stroke="#ffdb93" stroke-opacity=".48" stroke-width="4.5" stroke-dasharray="5 17"/></g>
-<g id="arrows"></g>
+
 <use href="#bed" transform="translate(59 248) scale(1.04)"/>
 <use href="#plant" transform="translate(42 367) scale(1.2)"/>
 <use href="#books" transform="translate(49 423) rotate(-12) scale(.86)"/>
@@ -215,11 +226,13 @@ body[data-look=gold] use[href="#a-shoe"]{filter:sepia(1) saturate(5) brightness(
 <g transform="translate(319 526)"><path d="M0 0H128" stroke="#ac6c88" stroke-width="9" stroke-dasharray="6 9"/></g>
 <use href="#a-shoe" transform="translate(382 483) rotate(19) scale(.50)"/><use href="#a-shoe" transform="translate(405 493) rotate(12) scale(.50)"/>
 <use href="#plant" transform="translate(541 516) scale(.88)"/>
+</g>
+<g id="campusScene"></g><g id="arrows"></g>
 <!-- 怪物入口和 404 寝室大门 -->
-<g transform="translate(58 121)"><ellipse cy="12" rx="58" ry="52" fill="#b35be2" opacity=".24" class="flicker"/><path d="M-43 31V-9A43 43 0 0 1 43-9V31Z" fill="#755194" stroke="#25193c" stroke-width="5"/><path d="M-34 28V-10A34 34 0 0 1 34-10V28Z" fill="url(#evil)" stroke="#cf79d9" stroke-width="4"/><path d="M-45 31H45L51 40H-51Z" fill="#904a9f" stroke="#25193c" stroke-width="3"/><path d="m-31-1 9 5m43-3 4-4M-10-35l6 5" stroke="#ffb5ff" stroke-width="4" stroke-linecap="round" class="flicker"/></g>
+<g id="portal" transform="translate(58 121)"><ellipse cy="12" rx="58" ry="52" fill="#b35be2" opacity=".24" class="flicker"/><path d="M-43 31V-9A43 43 0 0 1 43-9V31Z" fill="#755194" stroke="#25193c" stroke-width="5"/><path d="M-34 28V-10A34 34 0 0 1 34-10V28Z" fill="url(#evil)" stroke="#cf79d9" stroke-width="4"/><path d="M-45 31H45L51 40H-51Z" fill="#904a9f" stroke="#25193c" stroke-width="3"/><path d="m-31-1 9 5m43-3 4-4M-10-35l6 5" stroke="#ffb5ff" stroke-width="4" stroke-linecap="round" class="flicker"/></g>
 
-<g transform="translate(652 425)" stroke="#241b37" stroke-linejoin="round" stroke-width="4"><circle r="104" fill="url(#goldLight)" stroke="none"/><path d="M-52 46V-62Q-52-81-32-81H32Q51-81 51-62V46Z" fill="#735264"/><path d="M-45 43V-53Q-45-71-29-71H30Q44-71 44-53V43Z" fill="#ffd26b"/><rect x="-38" y="-64" rx="8" width="76" height="108" fill="url(#timber)"/><path d="M-29-54H29V-7H-29ZM-29 10H29V34H-29Z" fill="#b66d50" stroke="#804756" stroke-width="3"/><rect x="-33" y="-50" width="66" height="33" rx="7" fill="#ffe192"/><text y="-25" x="0" font-size="24" font-weight="950" text-anchor="middle" stroke="none" fill="#4b2740">404</text><circle cx="-23" cy="1" r="7.5" fill="#ffda64" stroke-width="3"/><path d="M-50 44H50L61 56H-59Z" fill="#c58f69"/><rect x="-24" y="-87" rx="7" width="48" height="12" fill="#fff28d" stroke-width="3"/></g>
-<use href="#plant" transform="translate(688 504) scale(.92)"/>
+<g id="targetDoor" transform="translate(652 425)" stroke="#241b37" stroke-linejoin="round" stroke-width="4"><circle r="104" fill="url(#goldLight)" stroke="none"/><path d="M-52 46V-62Q-52-81-32-81H32Q51-81 51-62V46Z" fill="#735264"/><path d="M-45 43V-53Q-45-71-29-71H30Q44-71 44-53V43Z" fill="#ffd26b"/><rect x="-38" y="-64" rx="8" width="76" height="108" fill="url(#timber)"/><path d="M-29-54H29V-7H-29ZM-29 10H29V34H-29Z" fill="#b66d50" stroke="#804756" stroke-width="3"/><rect x="-33" y="-50" width="66" height="33" rx="7" fill="#ffe192"/><text y="-25" x="0" font-size="24" font-weight="950" text-anchor="middle" stroke="none" fill="#4b2740">404</text><circle cx="-23" cy="1" r="7.5" fill="#ffda64" stroke-width="3"/><path d="M-50 44H50L61 56H-59Z" fill="#c58f69"/><rect x="-24" y="-87" rx="7" width="48" height="12" fill="#fff28d" stroke-width="3"/></g>
+<use id="roomPlant" href="#plant" transform="translate(688 504) scale(.92)"/>
 <g id="decor" pointer-events="none"></g>
 </svg>
 <svg class="layer" viewBox="0 0 720 550" id="pads" aria-label="六个装备位置"></svg>
@@ -229,6 +242,8 @@ body[data-look=gold] use[href="#a-shoe"]{filter:sepia(1) saturate(5) brightness(
 <g class="peek" transform="translate(94 92)"><path d="M0 2Q0-10 12-10H74Q85-10 85 1V11Q85 23 74 23H12Q0 23 0 12L-10 17 0 4Z" stroke="#281c38" stroke-width="3" fill="#ffdf81"/><text x="42" y="13" text-anchor="middle">点我看看</text></g><circle class="hit-area" cx="58" cy="118" r="42"/></g>
 </svg>
 <canvas class="layer" id="fx" width="1440" height="1100"></canvas>
+<button id="campusInfo" aria-label="查看地图攻略和集章目标"></button>
+<div id="comboFire" hidden></div>
 <div id="event" hidden></div>
 <div id="banner" hidden role="status"></div>
 </div>
@@ -246,6 +261,68 @@ body[data-look=gold] use[href="#a-shoe"]{filter:sepia(1) saturate(5) brightness(
 <script>
 'use strict';
 
+// 坐标统一为 720 × 550。拐点的第三项是圆角半径，绘图与游戏逻辑从同一条折线生成。
+const campuses={
+ classic:{name:'404 寝室',icon:'cat',color:'#ffcf78',tip:'人字拖和课本放在前两个转角，打出弹射。',
+  road:[[66,125],[609,125,61],[609,277,60],[122,277,62],[122,445,63],[650,445]],
+  pads:[[170,202],[339,202],[511,202],[239,361],[401,361],[551,361]]},
+ exam:{name:'午夜自习室',icon:'book',color:'#92efc3',tip:'把课本放在两排书架之间，同时打到去程和返程。',
+  road:[[66,113],[66,455,47],[250,455,47],[250,105,47],[436,105,47],[436,455,47],[645,455,52],[645,142]],
+  pads:[[158,190],[158,359],[342,199],[342,365],[540,202],[540,362]]},
+ endless:{name:'霓虹天台',icon:'bolt',color:'#7fe8ff',tip:'天台绕回内圈。把拖鞋放在左上，提前打到两段路。',
+  road:[[65,112],[640,112,63],[640,466,66],[76,466,64],[76,275,58],[431,275]],
+  pads:[[160,193],[358,193],[538,184],[190,370],[356,372],[534,361]]},
+ daily:{name:'樱花湖畔',icon:'moon',color:'#ffaeca',tip:'桥上有连续锐角，课本放在两段斜桥之间能多打几次。',
+  road:[[60,115],[200,479,73],[358,83,70],[519,479,73],[654,128]],
+  pads:[[65,368],[304,448],[199,171],[359,304],[520,171],[650,367]]},
+ night:{name:'夜宵小吃街',icon:'meal',color:'#ffab78',tip:'外卖从右侧来。把电扇放在末段弯道，拦住加速的外卖。',
+  road:[[650,125],[362,125,44],[362,239,42],[70,239,47],[70,454,48],[381,454,42],[381,343,42],[646,343]],
+  pads:[[474,211],[153,147],[257,145],[170,347],[290,347],[508,433]]}
+};
+const routeCache=new Map();
+let seats,track,lengthOfPath,layout;
+const at=s=>track[Math.max(0,Math.min(track.length-1,Math.round(s)))];
+function compileRoad(points){
+ const [x,y]=points[0],samples=[{x,y,s:0}];let path=`M${x} ${y}`;
+ function add(x,y){const p=samples[samples.length-1];samples.push({x,y,s:p.s+Math.hypot(x-p.x,y-p.y)})}
+ for(let i=1;i<points.length-1;i++){
+  const [x,y,r]=points[i];
+  function cut([a,b]){const k=r/Math.hypot(a-x,b-y);return [x+(a-x)*k,y+(b-y)*k]}
+  const [a,b]=cut(points[i-1]),[c,d]=cut(points[i+1]);
+  path+=`L${a} ${b}Q${x} ${y} ${c} ${d}`;add(a,b);
+  for(let k=1;k<=40;k++){const t=k/40,u=1-t;add(a*u*u+2*x*t*u+c*t*t,b*u*u+2*y*t*u+d*t*t)}
+ }
+ const [lastX,lastY]=points[points.length-1];add(lastX,lastY);path+=`L${lastX} ${lastY}`;
+ const length=samples[samples.length-1].s,table=[];let j=1;
+ // 按路程等距采样，过弯时维持移速，浏览器和两端小游戏完全一致。
+ for(let s=0;s<=Math.ceil(length);s++){
+  while(j<samples.length-1&&s>samples[j].s)j++;
+  const a=samples[j-1],b=samples[j],t=Math.min(1,(s-a.s)/(b.s-a.s));
+  table.push({x:a.x+(b.x-a.x)*t,y:a.y+(b.y-a.y)*t});
+ }
+ return {path,length,table};
+}
+function useCampus(mode){
+ layout=campuses[mode];seats=layout.pads;
+ if(!routeCache.has(mode))routeCache.set(mode,compileRoad(layout.road));
+ const data=routeCache.get(mode);track=data.table;lengthOfPath=data.length;
+}
+
+// 纪念章只作收藏。每日只跟题目日期有关，分享旧题不会误领今天的章。
+function goal(mode=g.mode,day=g.day){
+ const daily=[['樱花冲刺',9,'chain'],['湖畔铁门',80,'hp'],['双人自习',2,'pair']];
+ const [title,limit,kind]={classic:['寝室门神',5,'wave'],exam:['满分卷王',10,'chain'],endless:['天台守夜人',8,'wave'],daily:daily[Math.floor(Date.parse(day)/86400000)%3],night:['夜宵搭子',2,'pair']}[mode];
+ const target={wave:`守住 ${limit} 波`,chain:`通关且打出 ${limit} 连击`,hp:`通关且耐久 ≥ ${limit}`,pair:'通关且激活过两种组合'}[kind];
+ return {title,limit,kind,target};
+}
+function objective(){
+ const {kind,title,limit,target}=goal();
+ const value={wave:g.phase==='won'?5:g.wave,chain:g.peak,hp:g.hp,pair:g.ever.filter(Boolean).length}[kind];
+ const done=value>=limit&&(kind==='wave'||g.phase==='won');
+ const progress=kind==='wave'?`守住 ${value}/${limit} 波`:kind==='chain'?`最高 ${value}/${limit} 连击`:kind==='pair'?`组合 ${value}/${limit}`:`耐久 ${value}/${limit}`;
+ return {done,title,target,progress};
+}
+
 // 改这里就能调整物价、射程、攻速和伤害。地图和射程统一用 720 × 550 的逻辑坐标。
 const items=[
  {name:'人字拖',icon:'shoe',desc:'高速单攻',cost:60,range:163,cd:.58,dmg:25,tint:['#ffe6a0','#ffad70'],color:'#ffe583'},
@@ -254,7 +331,7 @@ const items=[
  {name:'隔夜臭袜',icon:'sock',desc:'持续掉血',cost:70,range:158,cd:1.18,dmg:14,tint:['#e1f5a5','#8bd3a9'],color:'#bdff77'}
 ];
 const recipes=[{name:'追魂拖鞋',a:0,b:2,text:'拖鞋命中后弹向附近另一个怪物，造成 75% 伤害。'},{name:'生化风暴',a:1,b:3,text:'电扇把毒风吹向最多 4 只怪，每秒额外造成 12 点基础伤害，持续 3 秒。'}];
-const seats=[[170,202],[339,202],[511,202],[239,361],[401,361],[551,361]];
+
 // 名称、剧情、技能和攻略共用这组定义，战斗与图鉴读取同一套参数。
 const enemyDefs={
  p:{name:'生活费告急',icon:'wallet',speed:73,hurt:10,size:59,coin:6,drain:4,tag:'月末扣款',color:'#ffd589',
@@ -326,7 +403,7 @@ function endlessWave(i){
 }
 function active(i){return waves[g.wave].event===events[i]}
 // 每日挑战以北京时间为界。日期、规则版和波次决定随机序列，不受音效、绘图、暂停影响。
-const version='0.6.0',rulesVersion='1';
+const version='0.7.0',rulesVersion='2';
 function dayAt(ms=Date.now()){return new Date(ms+28800000).toISOString().slice(0,10)}
 function validDay(d){return typeof d==='string'&&/^20\d\d-\d\d-\d\d$/.test(d)&&Number.isFinite(Date.parse(d))&&dayAt(Date.parse(d))===d&&d<=dayAt()}
 function seeded(day,salt){
@@ -344,8 +421,9 @@ function eventWaves(){
  return classic.map((w,i)=>({...w,line:campusEvent.lines[i],intro:i===4?'b':'w',name:i===4?'熄灯前的最后一单':'夜宵保卫战',tip:'外卖越接近宿舍门跑得越快，入口多放装备。',hp:{...w.hp,w:exam[i].hp.w}}));
 }
 function newGame(mode='classic',day=dayAt()){
+ useCampus(mode);
  waves=mode==='night'?eventWaves():mode==='daily'?dailyWaves(day):mode==='endless'?[endlessWave(0)]:mode==='exam'?exam:classic;
- return {mode,day,phase:'ready',wave:0,hp:100,gold:150,towers:Array(6).fill(null),mobs:[],kills:0,spawned:0,next:0,remaining:0,time:0,bombs:1,boosts:[],id:0,ever:[false,false]}}
+ return {mode,day,chain:0,peak:0,lastKill:-10,hot:0,burstUsed:false,phase:'ready',wave:0,hp:100,gold:150,towers:Array(6).fill(null),mobs:[],kills:0,spawned:0,next:0,remaining:0,time:0,bombs:1,boosts:[],id:0,ever:[false,false]}}
 let g=newGame();
 const has=id=>g.boosts.includes(id);
 const combo=n=>[recipes[n].a,recipes[n].b].every(type=>g.towers.some(t=>t?.type===type));
@@ -354,7 +432,7 @@ const sellPrice=t=>g.phase==='ready'?t.paid:Math.floor(t.paid*.75);
 const rad=t=>items[t.type].range+(t.level-1)*12+(has('reach')?30:0)-(t.type===1&&active(0)?45:0)+(g.extra==='lens'?18:0);
 const power=t=>[0,1,1.67,2.52][t.level]*(has('dmg')?1.22:1);
 const dmg=t=>Math.round(items[t.type].dmg*power(t)*(t.type===2&&active(2)?1.25:1));
-const cd=t=>items[t.type].cd/(has('rate')?1.25:1)/(g.extra==='oil'?1.15:1);
+const cd=t=>items[t.type].cd/(has('rate')?1.25:1)/(g.extra==='oil'?1.15:1)/(g.hot>0?1.3:1);
 const maxBomb=()=>(has('bomb')?2:1)+(g.extra==='soup'?1:0);
 const dist2=(a,b)=>(a.x-b.x)**2+(a.y-b.y)**2;
 const pt=(x,y)=>({x,y});
@@ -385,11 +463,22 @@ function gift(id){
  if(id==='kit'){if(g.hp===100)g.gold+=45;else g.hp=Math.min(100,g.hp+25)}
  if(g.mode==='endless')waves.push(endlessWave(g.wave+1));
  if(id==='money')g.gold+=90;if(id==='fix')g.hp=Math.min(100,g.hp+40);
- g.wave++;g.phase='ready';g.spawned=0;g.remaining=0;g.bombs=maxBomb();
+ g.wave++;resetChain();g.phase='ready';g.spawned=0;g.remaining=0;g.bombs=maxBomb();
+}
+// 连击按战斗时钟计算。漏怪和重复结算都不能增加击退数，暂停不消耗时间。
+function resetChain(){g.chain=0;g.lastKill=-10;g.hot=0;g.burstUsed=false}
+function chainKill(e){
+ g.chain=g.time-g.lastKill<=2.4+1e-8?g.chain+1:1;
+ g.peak=Math.max(g.peak,g.chain);g.lastKill=g.time;
+ if(g.chain>=5&&!g.burstUsed){
+  g.hot=4;g.burstUsed=true;
+  for(const t of g.towers)if(t){t.cool/=1.3;effect('ring',t,56,'#ffbd59')}
+  effect('fever',e);
+ }
 }
 function launch(){
  if(g.phase!=='ready'||!g.towers.some(Boolean))return false;
- g.phase='run';g.next=0;g.spawned=0;g.remaining=waves[g.wave].line.length;g.bombs=maxBomb();
+ resetChain();g.phase='run';g.next=0;g.spawned=0;g.remaining=waves[g.wave].line.length;g.bombs=maxBomb();
  g.towers.forEach(t=>{if(t)t.cool=0});return true;
 }
 function spawn(){
@@ -444,6 +533,8 @@ function bomb(){
 function step(dt){
  if(g.phase!=='run')return;
  const w=waves[g.wave];g.time+=dt;g.next-=dt;
+ if(g.time-g.lastKill>2.4+1e-8)g.chain=0;
+ if(g.hot>0){g.hot-=dt;if(g.hot<1e-8){g.hot=0;for(const t of g.towers)if(t)t.cool*=1.3}}
  if(g.spawned<w.line.length&&g.next<=0)spawn();
  updateAuras();
  for(const e of g.mobs){
@@ -466,7 +557,7 @@ function step(dt){
  }
  g.mobs=g.mobs.filter(e=>{
   if(e.hp>0)return true;
-  g.remaining--;if(!e.escaped){const coin=e.coin;g.kills++;g.gold+=coin;effect('kill',e,coin)}return false;
+  g.remaining--;if(!e.escaped){const coin=e.coin;g.kills++;chainKill(e);g.gold+=coin;effect('kill',e,coin)}return false;
  });
  updateAuras();
  if(g.remaining===0){
@@ -480,9 +571,15 @@ function step(dt){
 }
 
 // 双端使用同一套挑战参数，拒绝跨版、非法日期和不可能的成绩。
-function challengeQuery(){return `day=${g.day}&v=${version}&r=${rulesVersion}&s=${g.phase==='won'?5:g.wave}.${g.kills}.${g.hp}`}
+function mapQuery(){return `mode=${g.mode}&v=${version}&r=${rulesVersion}&peak=${g.peak}`}
+function mapFrom(q){
+ if(!q||q.day||!Object.prototype.hasOwnProperty.call(campuses,q.mode))return null;
+ if(q.v&&q.v!==version||q.r&&q.r!==rulesVersion)return null;
+ return q.mode;
+}
+function challengeQuery(){return `mode=daily&peak=${g.peak}&day=${g.day}&v=${version}&r=${rulesVersion}&s=${g.phase==='won'?5:g.wave}.${g.kills}.${g.hp}`}
 function parseChallenge(q){
- if(!q||q.v!==version||q.r!==rulesVersion||!validDay(q.day)||!/^([0-5])\.\d{1,2}\.\d{1,3}$/.test(q.s))return null;
+ if(!q||(q.mode&&q.mode!=='daily')||q.v!==version||q.r!==rulesVersion||!validDay(q.day)||!/^([0-5])\.\d{1,2}\.\d{1,3}$/.test(q.s))return null;
  const [done,kills,hp]=q.s.split('.').map(Number);
  const limit=dailyWaves(q.day).slice(0,done+1).reduce((n,w)=>n+w.line.length,0);
  return hp<=100&&(done===5)===(hp>0)&&kills<=limit?{day:q.day,done,kills,hp}:null;
@@ -490,13 +587,110 @@ function parseChallenge(q){
 
 
 
+// 原创校园场景。静态景物只在换图时绘制，动态角色与射程层保持独立。
+const repeatArt=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('');
+const artAt=(id,x,y,scale=1,angle=0)=>`<use href="#${id}" transform="translate(${x} ${y}) scale(${scale}) rotate(${angle})"/>`;
+const signText=(x,y,word,color,size=22)=>`<text x="${x}" y="${y}" text-anchor="middle" fill="${color}" stroke="none" font-weight="900" font-size="${size}">${word}</text>`;
+function walkway(colors,boards=false){
+ const [shadow,rim,edge,inset,base,line]=colors;
+ return `<g fill="none" stroke-linejoin="round" stroke-linecap="round">
+ <use href="#route" stroke="${shadow}" stroke-width="79" transform="translate(0 7)"/>
+ <use href="#route" stroke="${rim}" stroke-width="76"/><use href="#route" stroke="${edge}" stroke-width="69"/>
+ <use href="#route" stroke="${inset}" stroke-width="59"/><use href="#route" stroke="${base}" stroke-width="54"/>
+ ${boards?`<use href="#route" stroke="${inset}" stroke-width="54" stroke-opacity=".6" stroke-linecap="butt" stroke-dasharray="3 24"/>`:''}
+ <use href="#route" stroke="${line}" stroke-width="4" stroke-dasharray="4 16" opacity=".71"/></g>`;
+}
+function library(){
+ const books=['#ef8161','#f1ba68','#568f8b','#d6696a','#95b8ad','#7486be'];
+ return `<defs>
+ <pattern id="parquet" width="92" height="46" patternUnits="userSpaceOnUse"><rect width="92" height="46" fill="#84604d"/><path d="M0 1H92M0 24H92M26 1V24M70 24V46" fill="none" stroke="#67443f" stroke-width="3"/><path d="M6 9H18M38 16H70M11 36H38M75 32H85" stroke="#9e7053" stroke-width="3"/></pattern>
+ <g id="shelf" stroke="#382737" stroke-width="3"><rect x="-50" y="-39" width="100" height="85" rx="7" fill="#543138"/>
+ ${repeatArt(2,j=>repeatArt(7,i=>`<rect x="${i*12-41}" y="${j*37-29+i%3*3}" width="11" height="${29-i%3*3}" rx="2" fill="${books[(j*3+i)%6]}" stroke-width="1.8"/><path d="M${i*12-39} ${j*37-9}h7" stroke="#ffdf9b" stroke-width="2"/>`)+`<rect x="-50" y="${j*37-2}" width="100" height="8" rx="3" fill="#bc7651"/>`)}<rect x="-53" y="-44" width="106" height="13" rx="4" fill="#e1a05e"/></g>
+ <g id="bankLamp"><circle r="58" fill="url(#goldLight)"/><g stroke="#362c3b" stroke-width="4"><ellipse cy="25" rx="19" ry="6" fill="#da9141"/><path d="M0-7V25" stroke="#ebad59" stroke-width="6"/><path d="M-26 4Q-27-25 0-25T26 4Z" fill="#4ca682"/><path d="M-25 5H25" stroke="#ffeda5" stroke-width="7"/></g></g></defs>
+ <rect width="720" height="550" fill="url(#parquet)"/>
+ <rect width="720" height="78" fill="#1b4849"/><rect y="70" width="720" height="13" fill="#ba8451" stroke="#432c3c" stroke-width="4"/>
+ <path d="M38 47l16-17 17 19 29-37M524 13v44h102M538 51q27-73 62-11" fill="none" stroke="#96ddd1" stroke-width="3" opacity=".8"/>
+ ${signText(153,50,'∑  x²  ≥  0','#f3d9a7',24)}${signText(468,46,'π ≈ 3.14','#88c7bc',19)}${artAt('a-clock',634,6,.55)}
+ ${repeatArt(3,i=>`<rect x="${[108,295,484][i]}" y="128" width="${i===2?116:101}" height="297" rx="20" fill="#3e5551" stroke="#51383b" stroke-width="5"/>`)}
+ ${walkway(['#442636','#382836','#d9a152','#603445','#9d4b44','#ffce7b'],true)}
+ ${[158,342,540].map((x,i)=>artAt('shelf',x,280,.92)+artAt('bankLamp',x,i===1?453:113,.86)).join('')}
+ ${artAt('shelf',53,510,.91)}${artAt('shelf',668,510,.91)}${artAt('plant',258,513,1.14)}${artAt('books',372,515,1.14,-7)}${artAt('plant',468,516)}
+ ${artAt('books',335,282,.68,8)}${artAt('a-paper',107,493,.5,-8)}${artAt('a-book',536,488,.57,8)}
+ <rect width="720" height="550" fill="url(#shade)" opacity=".55"/>`;
+}
+function rooftop(){
+ return `<defs>
+ <linearGradient id="midnight" x2="0" y2="1"><stop stop-color="#19194f"/><stop offset="1" stop-color="#be528e"/></linearGradient>
+ <pattern id="deck" width="120" height="94" patternUnits="userSpaceOnUse"><rect width="120" height="94" rx="6" stroke="#242042" stroke-width="4" fill="#383661"/><path d="M6 11V6H20M100 89H114V83" stroke="#655383" fill="none" stroke-width="3"/></pattern>
+ <g id="vent" stroke="#191c43" stroke-width="4"><rect x="-35" y="-27" width="70" height="65" rx="9" fill="#464769"/><rect x="-35" y="-35" width="70" height="63" rx="9" fill="#8891b7"/><circle cy="-4" r="25" fill="#292944"/>${repeatArt(6,i=>`<path d="M-3-6Q-18-15 0-25Q9-23 5-14L3-5Z" transform="rotate(${60*i} 0 -4)" stroke="none" fill="#6773a2"/>`)}<circle cy="-4" r="6" fill="#7df8ef"/></g>
+ <g id="arrowRail"><path d="M0 0L16 13L0 26M21 0L37 13L21 26" fill="none" stroke="#ef78ff" stroke-width="7" stroke-linejoin="round"/></g>
+ </defs><rect width="720" height="170" fill="url(#midnight)"/>
+ ${repeatArt(33,i=>`<circle cx="${i*137%720}" cy="${i*29%77}" r="1.7" fill="#fff6e9"/>`)}
+ <circle cx="537" cy="46" r="34" fill="#f7cfff"/><circle cx="537" cy="46" r="75" fill="url(#goldLight)" opacity=".4"/>
+ ${repeatArt(20,i=>{const h=23+i*41%61,x=i*37;return `<rect x="${x}" y="${104-h}" width="33" height="${h}" fill="#20234f"/>`+repeatArt(3,j=>`<path d="M${x+5+9*j} ${110-h}v${h-10}" stroke="${(i+j)%3?'#6d80d7':'#ffd68a'}" stroke-width="5" stroke-dasharray="5 7"/>`)})}
+ <rect y="98" width="720" height="452" fill="url(#deck)"/>
+ <path d="M0 115V527H720V112" stroke="#191d40" stroke-width="27" fill="none"/>
+ <path d="M6 115V521H712V112" stroke="#fa77db" stroke-width="5" stroke-dasharray="26 11" fill="none"/>
+ <path d="M88 120H635V463H77V279H421" stroke="#62548b" stroke-width="136" fill="none" stroke-linejoin="round" opacity=".44"/>
+ ${walkway(['#1d1b45','#172049','#50def6','#24375e','#305585','#89f9ff'])}
+ ${artAt('vent',258,193,.82)}${artAt('vent',268,371,.74)}${artAt('vent',575,270,.77)}
+ ${artAt('arrowRail',464,180,.85)}${artAt('arrowRail',475,388,.84,180)}
+ <g transform="translate(36 190)" stroke="#1a1838" stroke-width="4"><path d="M0 73V-9M-20 61L0 0L20 61Z" fill="#878ab6"/><path d="M-27-10Q-47 7-22 28M27-10Q47 7 22 28" stroke="#72ffe7" fill="none"/><circle r="9" fill="#ff6cad" class="flicker"/></g>
+ ${artAt('a-bolt',677,257,.43)}${artAt('a-bolt',677,317,.43)}${signText(286,535,'R O O F   /   4 0 4','#86ebff',17)}`;
+}
+function lake(){
+ return `<defs>
+ <linearGradient id="lagoon" x2=".4" y2="1"><stop stop-color="#82dacc"/><stop offset=".55" stop-color="#379aa9"/><stop offset="1" stop-color="#266b86"/></linearGradient>
+ <g id="lotus" stroke="#195868" stroke-width="2.5"><path d="M0 0L17-7A21 16 -6 1 0 16 8Z" fill="#76bb7a"/><path d="M-18-5Q-14-12-3-12" stroke="#b2e983" fill="none" stroke-width="4"/></g>
+ <g id="blossom">${repeatArt(5,i=>`<ellipse cy="-7" rx="5.6" ry="7" fill="#fff0ea" transform="rotate(${72*i})"/>`)}<circle r="4" fill="#f69881"/></g>
+ <g id="sakura"><ellipse cy="15" rx="75" ry="53" fill="#113655" opacity=".38"/>
+ ${repeatArt(9,i=>`<circle cx="${50*Math.cos(i*.7)}" cy="${32*Math.sin(i*.7)}" r="32" fill="#ca6485" stroke="#6e3b61" stroke-width="4"/>`)}
+ ${repeatArt(14,i=>`<circle cx="${(i%2?55:36)*Math.cos(i*1.44)}" cy="${(i%2?31:13)*Math.sin(i*1.44)-10}" r="25" fill="${i%3?'#ffabbe':'#ffced4'}"/>`)}
+ ${repeatArt(6,i=>artAt('blossom',Math.cos(i*1.14)*46,Math.sin(i*1.14)*26-12,.75))}</g>
+ <g id="koi" stroke="#894254" stroke-width="2.4"><path d="M-23 0L-39-12L-35 9Z" fill="#ffbc7c"/><ellipse rx="25" ry="10" fill="#fff6d8"/><ellipse cx="10" rx="9" ry="8" fill="#ff785b" stroke="none"/><circle cx="18" cy="-3" r="2.5" fill="#291f45" stroke="none"/></g></defs>
+ <rect width="720" height="550" fill="url(#lagoon)"/>
+ ${repeatArt(87,i=>`<path d="M${i*293%720} ${i*133%543}q10-4 21 0t22 0" fill="none" stroke="${i%3?'#adfff0':'#256483'}" stroke-width="3.5" opacity=".45" stroke-linecap="round"/>`)}
+ ${[[49,233],[89,269],[295,85],[455,96],[628,236],[706,405],[91,449],[425,480],[334,401],[590,418],[230,265]].map(([x,y],i)=>artAt('lotus',x,y,.65+i%3*.27,i*88)).join('')}
+ ${artAt('koi',145,89,1,25)}${artAt('koi',378,403,1.1,43)}${artAt('koi',547,253,.86,-64)}${artAt('koi',202,255,.83,68)}
+ ${walkway(['#225b70','#503350','#ffcea1','#8e4854','#cd7a5c','#fff1b0'],true)}
+ ${[45,294,615,941,1377].map(s=>{const p=at(s),q=at(s+2),a=Math.atan2(q.y-p.y,q.x-p.x);return [-1,1].map(side=>`<g transform="translate(${p.x+34*side*Math.sin(a)} ${p.y-34*side*Math.cos(a)})"><rect x="-7" y="-19" rx="5" width="14" height="25" fill="#a34145" stroke="#55314a" stroke-width="3"/><circle cy="-16" r="8" fill="#ffeaa5" stroke="#56334c" stroke-width="3"/></g>`).join('')}).join('')}
+ ${[[21,9,1.1],[306,-20,1.15],[439,-20,1.15],[695,6,1.2],[6,516,1.25],[111,550,.95],[398,557,.91],[599,555,.93],[710,503,1.1]].map(p=>artAt('sakura',...p)).join('')}
+ ${repeatArt(42,i=>`<ellipse cx="${(i*149)%720}" cy="${i*67%550}" rx="5.6" ry="2.7" fill="#ffe1e7" transform="rotate(${i*59} ${i*149%720} ${i*67%550})" opacity=".85"/>`)}`;
+}
+function foodStreet(){
+ return `<defs><pattern id="cobbles" width="86" height="48" patternUnits="userSpaceOnUse"><rect width="86" height="48" fill="#573859"/><path d="M0 1H86M0 25H86M25 1V25M69 25V48" stroke="#392848" stroke-width="4"/></pattern>
+ <g id="lantern"><circle r="46" fill="url(#goldLight)"/><path d="M0-29V28" stroke="#39233c" stroke-width="12"/><rect x="-18" y="-21" width="36" height="42" rx="14" fill="#f05443" stroke="#481f39" stroke-width="3"/><ellipse rx="10" ry="20" fill="#ff9061"/><path d="M0 27V37" stroke="#ffce53" stroke-width="6"/></g>
+ <g id="stall" stroke="#36223b" stroke-width="4"><rect x="-81" y="-36" width="162" height="82" rx="8" fill="#9e5346"/><rect x="-69" y="-22" width="138" height="55" rx="4" fill="#ffcd86"/>${repeatArt(8,i=>`<path d="M${i*21-84}-43h21v30q-11 14-21 0Z" fill="${i%2?'#ffedb3':'#ef5454'}" stroke-width="2"/>`)}<rect x="-83" y="29" width="166" height="12" rx="5" fill="#d05c48"/></g></defs>
+ <rect width="720" height="550" fill="url(#cobbles)"/>
+ <path d="M0 5Q150 80 320 6Q532 90 720 5" stroke="#231d39" stroke-width="6" fill="none"/>
+ ${repeatArt(10,i=>artAt('lantern',i*75+15,22+Math.sin((i%5)*.8)*24,.77))}
+ ${walkway(['#301e39','#34223c','#f69b4f','#6e3e56','#99536a','#ffcf71'],true)}
+ ${[[104,78,'热卤'],[222,78,'奶茶'],[458,506,'炸串'],[587,506,'夜宵']].map(([x,y,t],i)=>artAt('stall',x,y,.68)+signText(x,y+13,t,'#913444',21)).join('')}
+ ${artAt('a-ramen',4,120,.94)}${artAt('a-meal',574,190,.78,-7)}${artAt('a-ramen',201,309,.66,9)}${artAt('plant',350,330,1.3)}${artAt('lantern',41,497)}${artAt('lantern',679,500)}${artAt('plant',688,226)}
+ ${repeatArt(7,i=>artAt('lamp',77+95*i,534))}`;
+}
+let paintedMode='';
+function paintMap(){
+ if(paintedMode===g.mode)return;
+ paintedMode=g.mode;const [sx,sy]=layout.road[0],[tx,ty]=layout.road[layout.road.length-1];
+ $('#route').setAttribute('d',routeCache.get(g.mode).path);
+ $('#roomPlant').style.display=$('#originalRoom').style.display=g.mode==='classic'?'':'none';
+ $('#campusScene').innerHTML=({classic:()=>'',exam:library,endless:rooftop,daily:lake,night:foodStreet})[g.mode]();
+ $('#portal').setAttribute('transform',`translate(${sx-4} ${sy-5})`);
+ $('#targetDoor').setAttribute('transform',`translate(${tx} ${ty-17}) scale(${g.mode==='classic'?1:.88})`);
+ $('#preview').setAttribute('transform',`translate(${sx-58} ${sy-118})`);
+ $('.peek').setAttribute('transform',`translate(${sx>500?-70:94} 92)`);
+ let arrows='';for(let i=100;i<lengthOfPath-77;i+=151){
+  const p=at(i),q=at(i+2),a=Math.atan2(q.y-p.y,q.x-p.x)*180/Math.PI;
+  arrows+=`<path transform="translate(${p.x} ${p.y}) rotate(${a})" d="M-7-10 4 0-7 10M3-10 14 0 3 10" fill="none" stroke="#fff1b2" opacity=".9" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/>`;
+ }
+ $('#arrows').innerHTML=arrows;
+ $('#campusInfo').innerHTML=icon(layout.icon)+layout.name+' ›';$('#campusInfo').style.color=layout.color;
+ $('#campusInfo').onclick=mapBrief;paintLook(document.body.dataset.look);
+}
+
 const $=s=>document.querySelector(s);
 const icon=(id,cls='ico')=>`<svg aria-hidden="true" class="${cls}" viewBox="0 0 100 100"><use href="#a-${id}"/></svg>`;
-const route=$('#route'),lengthOfPath=route.getTotalLength();
-// 初始化时把路线采样到数组，游戏过程中不反复查询浏览器的几何信息。
-const track=Array.from({length:Math.ceil(lengthOfPath)+1},(_,i)=>{const p=route.getPointAtLength(i);return pt(p.x,p.y)});
-const at=s=>track[Math.max(0,Math.min(track.length-1,Math.round(s)))];
-for(let i=88;i<lengthOfPath-70;i+=159){const p=at(i),q=at(i+2),a=Math.atan2(q.y-p.y,q.x-p.x)*180/Math.PI;$('#arrows').insertAdjacentHTML('beforeend',`<path transform="translate(${p.x} ${p.y}) rotate(${a})" d="M-7-10 4 0-7 10M3-10 14 0 3 10" fill="none" stroke="#ffe1a2" opacity=".82" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/>`)}
 let selected=-1,slot=-1,speed=1,muted=false,audio=null;
 const dialog=$('#overlay'),fx=$('#fx'),ctx=fx.getContext('2d');ctx.scale(2,2);
 const enemyNodes=new Map(),particles=[];
@@ -545,6 +739,12 @@ function blip(hz,to,duration=.09,gain=.03,type='sine'){
 }
 function effect(kind,from,b,c){
  const x=from.x,y=from.y;
+ if(kind==='fever'){
+  blip(420,1120,.19,.045,'triangle');
+  effect('burst',from,'#ffdf69');
+  if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches)effect('ring',from,126,'#ffcc62');
+  return;
+ }
  if(kind==='shot'){
   const gear=$(`[data-pad="${from.slot}"] .gear`);if(gear){gear.classList.remove('shoot');gear.getBoundingClientRect();gear.classList.add('shoot')}
   if(c!==1)particles.push({type:'line',x,y,tx:b.x,ty:b.y,color:items[c].color,life:.19,t:0});
@@ -755,13 +955,56 @@ function compare(a,b){return a.done-b.done||a.kills-b.kills||a.hp-b.hp}
 const medals={first:'首次守住五波',perfect:'满耐久通关',pair:'首次装备组合'};
 const historyKey='scores.'+rulesVersion;
 const records=readJSON(historyKey)||{};
+// 旧版成绩单独保留，不参与新规则比较。成就可以沿用。
+const previous=readJSON('scores.1')||{};
+const validMode=k=>Object.prototype.hasOwnProperty.call(campuses,k)||validDay(k);
+const stamps=new Set(Array.isArray(records.stamps)?records.stamps.filter(k=>typeof k==='string'&&validMode(k)):[]);
+const topChains=Object.fromEntries(Object.entries(records.chains||{}).filter(([k,v])=>validMode(k)&&Number.isSafeInteger(v)&&v>0));
+const oldScores=Object.entries(previous.best||{}).filter(([k,v])=>validMode(k)&&isScore(v));
+function sealKey(mode,day){return mode==='daily'?day:mode}
+function nextCampus(){
+ const order=['classic','exam','endless','daily','night'];
+ const rest=order.slice(order.indexOf(g.mode)+1).concat(order.slice(0,order.indexOf(g.mode)));
+ return rest.find(m=>!stamps.has(sealKey(m,dayAt())))||rest[0];
+}
+function passport(){
+ const days=[...stamps].filter(validDay).length;
+ const count=Object.keys(campuses).filter(m=>m==='daily'?days>0:stamps.has(m)).length;
+ return `<div class="passport"><b>校园集章　${count} / 5</b><small>每日已集 ${days} 天</small><div class="seals">${Object.entries(campuses).map(([m,c])=>{
+  const on=m==='daily'?days>0:stamps.has(m);
+  return `<button class="seal ${on?'got':''}" data-seal="${m}" aria-label="${c.name}集章目标">${icon(c.icon)}${modeNames[m]}</button>`;
+ }).join('')}</div><p id="goalInfo">点图标看目标 · 不加战斗属性</p></div>`;
+}
+function bindPassport(){
+ document.querySelectorAll('[data-seal]').forEach(el=>el.onclick=()=>{
+  const mode=el.dataset.seal,day=dayAt(),task=goal(mode,day);
+  $('#goalInfo').textContent=`${campuses[mode].name} · ${task.title} · ${task.target} ${stamps.has(sealKey(mode,day))?'✓ 已获得':mode==='daily'?'（今天未获得）':''}`;
+ });
+}
+function mapBrief(){
+ const task=objective(),key=sealKey(g.mode,g.day);
+ info(layout.name,`${icon(layout.icon,'fig')}<p>${layout.tip}</p><div class="stats"><b>${task.title}　${stamps.has(key)?'★ 已集章':'☆ 待收集'}</b><br>${task.target}<br>本局${task.progress} · 历史最高 ${topChains[key]||0} 连击</div><p>2.4 秒内接着击退就能连击。每波首次 5 连击，全寝攻速提高 30%，持续 4 秒。<br>试试把泡面炸弹留到怪物聚在一起时！</p>`);
+}
+function finishTitle(){
+ const task=objective();
+ if(g.newStamp)return `★ 新章入册 · ${task.title}`;
+ if(task.done)return `★ ${task.title} · 目标完成`;
+ return `☆ ${task.title} · ${task.target}（${task.progress}）`;
+}
+
 const best=Object.fromEntries(Object.entries(records.best||{}).filter(([k,v])=>(['classic','exam','endless','night'].includes(k)||validDay(k))&&isScore(v)));
-const earned=new Set(Object.keys(medals).filter(k=>Array.isArray(records.medals)&&records.medals.includes(k)));
+const earned=new Set(Object.keys(medals).filter(k=>[records,previous].some(r=>Array.isArray(r.medals)&&r.medals.includes(k))));
 let durable=true;
-function saveRecords(){durable=store.set(historyKey,JSON.stringify({best,medals:[...earned]}))}
+function saveRecords(){durable=store.set(historyKey,JSON.stringify({best,medals:[...earned],stamps:[...stamps],chains:topChains}))}
 function saveCombo(){if(!earned.has('pair')&&g.ever.some(Boolean)){earned.add('pair');saveRecords()}}
 function recordResult(){
  remember();saveCombo();const key=g.mode==='daily'?g.day:g.mode,s=score();
+ if(!g.recorded){
+  g.recorded=true;g.newStamp=objective().done&&!stamps.has(key);
+  if(g.newStamp)stamps.add(key);
+  g.newChain=g.peak>0&&g.peak>(topChains[key]||0);
+  if(g.newChain)topChains[key]=g.peak;
+ }
  if(!best[key]||compare(s,best[key])>0)best[key]=s;
  if(g.phase==='won'){earned.add('first');if(g.hp===100)earned.add('perfect')}
  saveRecords();
@@ -769,7 +1012,7 @@ function recordResult(){
 function historyPanel(){
  const line=k=>best[k]?`守住 ${best[k].done} 波 · 击退 ${best[k].kills} · 耐久 ${best[k].hp}`:'暂无成绩';
  const days=Object.keys(best).filter(validDay).sort().reverse();
- return `<div class="stats">经典　${line('classic')}<br>期末　${line('exam')}<br>无尽最高到达第 ${high} 波<br>夜宵　${line('night')}</div><p>${Object.entries(medals).map(([k,v])=>(earned.has(k)?'★ ':'☆ ')+v).join('　')}</p><details><summary>每日记录 · 北京时间 ${dayAt()}</summary>${days.map(d=>`<p>${d}<br>${line(d)}</p>`).join('')||'今天也来挑战吧'}</details>${durable?'':'<p>浏览器未允许存档，记录仅本次有效。</p>'}`;
+ return `${passport()}<div class="stats">经典　${line('classic')}<br>期末　${line('exam')}<br>无尽最高到达第 ${high} 波<br>夜宵　${line('night')}</div><p>${Object.entries(medals).map(([k,v])=>(earned.has(k)?'★ ':'☆ ')+v).join('　')}</p><details><summary>每日记录 · 北京时间 ${dayAt()}</summary>${days.map(d=>`<p>${d}${stamps.has(d)?' ★':''}<br>${line(d)}</p>`).join('')||'今天也来挑战吧'}</details>${oldScores.length?`<details><summary>V0.6 纪念成绩</summary>${oldScores.map(([k,s])=>`<p>${validDay(k)?k:modeNames[k]} · 守住 ${s.done} 波 · 击退 ${s.kills}</p>`).join('')}</details>`:''}${durable?'':'<p>浏览器未允许存档，记录仅本次有效。</p>'}`;
 }
 
 /*
@@ -3078,7 +3321,8 @@ var qrcode = function() {
 
 const params=Object.fromEntries(new URLSearchParams(location.search));
 const rival=parseChallenge(params);
-if(rival)g=newGame('daily',rival.day);
+const invitedMode=mapFrom(params);
+if(rival)g=newGame('daily',rival.day);else if(invitedMode)g=newGame(invitedMode);
 function duel(){
  if(!rival||g.mode!=='daily'||rival.day!==g.day)return '';
  const diff=compare(score(),rival);
@@ -3086,7 +3330,7 @@ function duel(){
 }
 function badge(){return g.phase==='won'?(g.hp===100?'铜墙铁壁寝室长':'熄灯幸存者'):g.wave>=4?'宿舍最后的倔强':g.kills>10?'走廊大队长':'明天再卷'}
 function cause(){return g.phase==='won'?'天亮了，全寝安全':`败给了${g.cause||'校园烦恼'}`}
-function challengeURL(){return playUrl+'?src=friend'+(g.mode==='daily'?'&'+challengeQuery():'')}
+function challengeURL(){return playUrl+'?src=friend&'+(g.mode==='daily'?challengeQuery():mapQuery())}
 function cleanName(n){return Array.from(String(n||'').replace(/[^一-鿿a-zA-Z0-9_ -]/g,'').trim()).slice(0,10).join('')||'404 宿舍'}
 // 使用本地画布生成图片，昵称不放进网址。二维码直接编码同一条挑战链接。
 function cardImage(name,url){
@@ -3095,10 +3339,16 @@ function cardImage(name,url){
  function box(x,y,w,h,r,color){c.fillStyle=color;c.beginPath();c.roundRect(x,y,w,h,r);c.fill()}
  function label(v,x,y,px,color='#fff4da',max=735){c.fillStyle=color;c.font=`900 ${px}px "Microsoft YaHei",sans-serif`;c.fillText(v,x,y,max)}
  for(let i=0;i<35;i++)box((i*193)%840,(i*113)%970,5,5,2,'#9299d4');
- label('宿舍保卫战   /   '+modeNames[g.mode]+' · '+g.day,52,82,33,'#98f4de');label(name,52,186,72);label('「'+badge()+'」',31,268,60,'#ffce65');
+ label('宿舍保卫战  /  '+layout.name+' · '+g.day,52,82,33,layout.color);label(name,52,186,72);label('「'+badge()+'」',31,268,60,'#ffce65');
  box(44,319,752,206,34,'#202345');c.textAlign='center';
  ['守住波次','击退烦恼','门耐久'].forEach((v,i)=>{label(String([score().done,g.kills,g.hp][i]),170+250*i,427,78,'#ffda80',224);label(v,170+250*i,483,30)});
- c.textAlign='left';label(cause(),52,605,45);label(g.mode==='daily'?'扫码挑战同一题':'扫码来守门',52,750,42,'#9ffff0');label('你能守住第几波？',54,817,31);label('404  /  '+version,54,891,25,'#b5bbe8');
+ c.textAlign='left';label(cause(),52,594,39,'#fff2d4',446);label('最高 '+g.peak+' 连击',520,594,37,layout.color,260);
+ // 在战绩卡上画出本局真实路线，缩略图和二维码指向同一地图。
+ box(48,632,388,219,18,'#242846');c.save();c.translate(94,620);c.scale(.41,.41);c.lineCap='round';c.lineJoin='round';
+ c.beginPath();for(let i=0;i<track.length;i+=6)c.lineTo(track[i].x,track[i].y);
+ c.strokeStyle=layout.color;c.lineWidth=22;c.stroke();
+ for(const [x,y] of seats){c.beginPath();c.arc(x,y,20,0,Math.PI*2);c.fillStyle='#f8ffef';c.fill()}
+ c.restore();label(g.mode==='daily'?'扫码挑战同一题':'扫码挑战同一张图',52,913,40,'#9ffff0',393);
  const qr=qrcode(0,'M');qr.addData(url);qr.make();const n=qr.getModuleCount(),s=Math.floor(304/(n+8)),start=Math.floor(n*s/2);
  box(478,630,320,320,24,'white');c.fillStyle='#14132d';
  for(let i=0;i<n;i++)for(let j=0;j<n;j++)if(qr.isDark(i,j))c.fillRect(638-start+j*s,790-start+i*s,s,s);
@@ -3106,8 +3356,12 @@ function cardImage(name,url){
 }
 function showCard(){
  const url=challengeURL();
- show('card',`<div class="inviteSheet"><button class="exit" id="dismiss" aria-label="返回结算">×</button><h2 id="heading">寝室战绩卡</h2><input class="fieldInput" id="nick" placeholder="宿舍昵称（选填）" maxlength="10" aria-label="宿舍昵称"><img class="poster" alt="可长按保存的战绩卡"><div class="pair"><a class="darkBtn" id="saveScore" download="宿舍战绩.png">保存图片</a><button class="darkBtn" id="copyScore">复制${g.mode==='daily'?'同题':'试玩'}链接</button></div><p class="shareTip">昵称只显示在图片中。${g.mode==='daily'?'链接含当天题目和成绩，可与室友比拼。':'每日挑战可以和室友对比成绩。'}</p></div>`);
+ show('card',`<div class="inviteSheet"><button class="exit" id="dismiss" aria-label="返回结算">×</button><h2 id="heading">寝室战绩卡</h2><input class="fieldInput" id="nick" placeholder="宿舍昵称（选填）" maxlength="10" aria-label="宿舍昵称"><img class="poster" alt="可长按保存的战绩卡"><div class="pair"><a class="darkBtn" id="saveScore" download="宿舍战绩.png">保存图片</a><button class="darkBtn" id="copyScore">复制${g.mode==='daily'?'同题':'同图'}链接</button></div>${typeof navigator.share==='function'?'<button class="big" id="sendScore">分享挑战给室友</button>':''}<p class="shareTip">昵称只显示在图片中。${g.mode==='daily'?'链接含当天题目和成绩，可与室友比拼。':'扫码进入同一张地图，随机补给各自抽取。'}</p></div>`);
  const nick=$('#nick');nick.oninput=()=>$('.poster').src=$('#saveScore').href=cardImage(cleanName(nick.value),url);nick.oninput();
+ if($('#sendScore'))$('#sendScore').onclick=async()=>{
+  logPlay('share');try{await navigator.share({title:'宿舍保卫战 · '+layout.name,text:`我在${layout.name}打出 ${g.peak} 连击，守住 ${score().done} 波！`,url})}
+  catch(e){if(e.name!=='AbortError'&&$('.shareTip'))$('.shareTip').textContent='未能打开系统分享，可以复制链接或保存图片。'}
+ };
  $('#saveScore').onclick=()=>logPlay('saveCard');$('#dismiss').onclick=result;
  $('#copyScore').onclick=async function(){try{await navigator.clipboard.writeText(url);logPlay('copyChallenge');this.textContent='已复制链接'}catch{if(!this.isConnected)return;const area=document.createElement('textarea');area.className='copybox';area.readOnly=true;area.value=url;$('#sheet').append(area);area.select()}};
 }
@@ -3121,7 +3375,7 @@ let studyStored=true;
 function logPlay(type,more={}){
  if(!study)return;
  const time=Date.now();
- study.events.push({id:uid(),time,date:dayAt(time),type,version,source,mode:g.mode,campaign:g.mode==='night'?campusEvent.id:undefined,run:g.run||'',wave:g.wave+1,...more});
+ study.events.push({id:uid(),time,date:dayAt(time),type,version,source,map:layout.name,mode:g.mode,campaign:g.mode==='night'?campusEvent.id:undefined,run:g.run||'',wave:g.wave+1,...more});
  studyStored=store.set('study',JSON.stringify(study));
 }
 function playStarted(){
@@ -3131,7 +3385,7 @@ function playStarted(){
 }
 function endRun(){
  if(!study||!g.run||g.logged)return;
- g.logged=true;logPlay('finish',{outcome:g.phase,...score(),cause:g.cause||''});
+ g.logged=true;logPlay('finish',{outcome:g.phase,...score(),peak:g.peak,goal:objective().done,cause:g.cause||''});
 }
 function downloadStudy(){
  const text=JSON.stringify({format:1,through:dayAt(),...study},null,2);
@@ -3142,7 +3396,7 @@ function studyPanel(){
  return `<button class="choice" id="feedback">${icon('book')}<span><b>试玩反馈 · ${study?'已参加':'自愿参加'}</b><small>${study?'导出本机数据或退出':'仅在本机记录，可随时删除'}</small></span></button>`;
 }
 function feedback(){
- show('info',`<button class="exit" id="dismiss" aria-label="关闭">×</button><h2 id="heading">试玩反馈</h2><p class="guide">自愿参加，不影响游戏。开局统计从参加后的第一场新对局开始。仅本机保存随机编号、时间、版本、入口、模式、波次、成绩、分享操作与反馈。可手动导出交给开发者，网页不会上传。请勿填写真实姓名、联系方式或其他隐私。</p>${study?`<p>已记 ${study.events.length} 条 · ${studyStored?'本机保存':'存储不足，请先导出'}</p><textarea class="fieldInput" id="fun" maxlength="180" placeholder="哪一刻最有趣？也可以提议新怪物"></textarea><label class="flex">最想放弃的波次<input type="number" class="fieldInput" style="width:35%;margin-left:auto" min="1" max="999" id="drop" placeholder="选填"></label><textarea class="fieldInput" id="why" maxlength="180" placeholder="哪些地方让你不想再玩？"></textarea><button id="note" class="big">保存反馈到本机</button><div class="pair"><button class="darkBtn" id="export">导出 JSON</button><button class="darkBtn" id="leave">退出并删除</button></div>`:`<button class="big" id="join">自愿参加 · 开始记录</button>`}<button class="darkBtn" style="margin:14px auto 0" id="backRoom">返回寝室</button>`);
+ show('info',`<button class="exit" id="dismiss" aria-label="关闭">×</button><h2 id="heading">试玩反馈</h2><p class="guide">自愿参加，不影响游戏。开局统计从参加后的第一场新对局开始。仅本机保存随机编号、时间、版本、入口、模式、地图、波次、连击、集章成绩、分享操作与反馈。可手动导出交给开发者，网页不会上传。请勿填写真实姓名、联系方式或其他隐私。</p>${study?`<p>已记 ${study.events.length} 条 · ${studyStored?'本机保存':'存储不足，请先导出'}</p><textarea class="fieldInput" id="fun" maxlength="180" placeholder="哪一刻最有趣？也可以提议新怪物"></textarea><label class="flex">最想放弃的波次<input type="number" class="fieldInput" style="width:35%;margin-left:auto" min="1" max="999" id="drop" placeholder="选填"></label><textarea class="fieldInput" id="why" maxlength="180" placeholder="哪些地方让你不想再玩？"></textarea><button id="note" class="big">保存反馈到本机</button><div class="pair"><button class="darkBtn" id="export">导出 JSON</button><button class="darkBtn" id="leave">退出并删除</button></div>`:`<button class="big" id="join">自愿参加 · 开始记录</button>`}<button class="darkBtn" style="margin:14px auto 0" id="backRoom">返回寝室</button>`);
  $('#backRoom').onclick=room;$('#dismiss').onclick=closeModal;
  if(!study){$('#join').onclick=()=>{study={id:uid(),events:[]};logPlay('visit');feedback()};return}
  $('#note').onclick=function(){
@@ -3168,8 +3422,14 @@ const looks=[
  ['cat','猫咪室友',6,'cat','<use href="#a-cat" transform="translate(4 324) scale(.91)"/><text x="14" y="307" fill="#ffe398" font-size="31">Z z</text>'],
  ['grad','毕业季',12,'cap',`<path d="M221 13Q350 41 463 13V65Q350 93 221 65Z" fill="#ffd684" stroke="#372650" stroke-width="4"/><text x="342" y="59" text-anchor="middle" font-size="27" fill="#412849">毕业快乐！</text><use href="#a-cap" transform="translate(604 253) scale(.86)"/>`]
 ];
+// 新地图将装饰固定在上边缘，保留道路的可读性，门和装备不与旧版装饰重叠。
+function paintLook(id){
+ const entry=looks.find(l=>l[0]===id)||looks[0];
+ const art=entry[0]==='base'?'':artAt('a-'+entry[3],139,1,.6)+artAt('a-'+entry[3],517,1,.6);
+ $('#decor').innerHTML=g.mode==='classic'?entry[4]:art+(id==='neon'?'<use href="#route" fill="none" stroke="#63f9f2" stroke-dasharray="13 35" stroke-width="5"/>':'');
+}
 function setLook(id){
- const entry=looks.find(l=>l[0]===id)||looks[0];document.body.dataset.look=entry[0];$('#decor').innerHTML=entry[4];
+ const entry=looks.find(l=>l[0]===id)||looks[0];document.body.dataset.look=entry[0];paintLook(entry[0]);
  store.set('look',entry[0]);
 }
 function wardrobe(){
@@ -3204,8 +3464,12 @@ let bannerId=0,modal='',hudKey='',ticking=0,clock=0;
 function notice(text,ms=1850){const el=$('#banner');el.hidden=false;el.textContent=text;clearTimeout(bannerId);bannerId=setTimeout(()=>el.hidden=true,ms)}
 function refreshHUD(force=false){
  const running=g.phase==='run',w=waves[g.wave],boss=g.mobs.find(e=>e.k==='b');
- const key=[g.phase,g.wave,g.hp,g.gold,g.remaining,g.bombs,!!g.mobs.length,boss?Math.ceil(boss.hp):''].join('/');
+ const key=[g.phase,g.wave,g.chain,Math.ceil(g.hot),g.hp,g.gold,g.remaining,g.bombs,!!g.mobs.length,boss?Math.ceil(boss.hp):''].join('/');
  if(!force&&key===hudKey)return;hudKey=key;
+ const fire=$('#comboFire');fire.hidden=!running||(!g.hot&&g.chain<2);
+ fire.textContent=g.hot>0?`⚡ ${g.chain?g.chain+' 连击 · ':''}攻速 +30%　${Math.ceil(g.hot)}秒`:`${g.chain} 连击`;
+ $('#stage').classList.toggle('fever',running&&g.hot>0);
+ fire.classList.toggle('hot',g.hot>0);
  $('#limit').textContent=g.mode==='endless'?'/ ∞':'/ 5';
  $('#event').hidden=!w.event&&!['daily','night'].includes(g.mode);$('#event').textContent=(g.mode==='night'?campusEvent.name:g.mode==='daily'?g.day+(w.event?' · ':' 每日同题'):'')+(w.event||'');
  $('#wave').textContent=g.wave+1;$('#health').textContent=g.hp;$('#healthBar').style.width=g.hp+'%';$('#coins').textContent=g.gold;
@@ -3224,13 +3488,14 @@ function refreshHUD(force=false){
  else if(selected>=0)tip=`已选<b>${items[selected].name}</b>，点地图上的 <b>＋</b> 放置。`;
  else if(slot>=0)tip='位置选好了，点一件<b>寝室装备</b>放上去。';
  else if(running)tip=boss?'阿姨查到就输了！优先升级<b>人字拖</b>。':g.bombs?'点<b>怪物</b>看特点，怪多时放<b>泡面炸弹</b>。':'战斗中也能添置装备，点装备可升级。';
- else if(!g.towers.some(Boolean))tip='选一件<b>装备</b>，再点地图上的 <b>＋</b> 布防。';
+ else if(!g.towers.some(Boolean))tip=g.mode==='classic'?'选一件<b>装备</b>，再点地图上的 <b>＋</b> 布防。':`<b>集章</b> · ${goal().target}。点地图名看攻略。`;
  else if(g.wave===0&&g.towers.filter(Boolean).length===1&&g.gold>=60)tip='还能再放一件！搭配装备可<b>激活组合</b>。';
  else if(g.wave===0)tip='准备好了！点<b>出击</b>，守住 404 寝室。';
  else tip=`<b>${w.name}</b> · ${g.wave===4?'给阿姨留一发泡面炸弹！':'点场上装备升级，或在空位增援。'}`;
  $('#hint').innerHTML=tip;
 }
 function selectUI(){
+ paintMap();
  paintPads();const t=g.towers[slot],inspect=$('#inspect');inspect.hidden=!t;$('#shop').hidden=!!t;
  $('#trayTitle').textContent=t?'装备详情':slot>=0?'选择装备':'寝室装备';
  $('#recipes').textContent=slot>=0||selected>=0?'取消选择':'组合图鉴';
@@ -3264,6 +3529,7 @@ function chooseSeat(i){
 function resetSelection(){slot=selected=-1;selectUI()}
 const modeNames={classic:'经典',exam:'期末周',endless:'无尽',daily:'每日',night:'夜宵'};
 function modeBar(){
+ paintMap();
  $('#modes').innerHTML=Object.entries(modeNames).filter(([k])=>k!=='night').map(([m,n])=>`<button data-mode="${m}" aria-pressed="${m===g.mode}">${n}</button>`).join('')+'<button id="room">我的寝室</button>';
  $('#room').onclick=room;
  document.querySelectorAll('[data-mode]').forEach(el=>el.onclick=()=>{
@@ -3274,7 +3540,7 @@ function modeBar(){
   $('#cancel').onclick=closeModal;$('#switch').onclick=()=>restart(mode);
  });
 }
-function room(){info('我的寝室',`<p>404 寝室 · ${modeNames[g.mode]} · V${version}</p>${historyPanel()}<div class="pair"><button class="darkBtn" id="wardrobe">寝室换装</button><button class="darkBtn" id="night">夜宵保卫战</button></div>${studyPanel()}`);$('#feedback').onclick=feedback;$('#wardrobe').onclick=wardrobe;$('#night').onclick=nightMenu}
+function room(){info('我的寝室',`<p>404 寝室 · ${modeNames[g.mode]} · V${version}</p>${historyPanel()}<div class="pair"><button class="darkBtn" id="wardrobe">寝室换装</button><button class="darkBtn" id="night">夜宵保卫战</button></div>${studyPanel()}`);bindPassport();$('#feedback').onclick=feedback;$('#wardrobe').onclick=wardrobe;$('#night').onclick=nightMenu}
 function initShop(){
  modeBar();
  $('#shop').innerHTML=items.map((it,i)=>`<button class="item" data-buy="${i}" style="--hi:${it.tint[0]};--lo:${it.tint[1]}" aria-label="${it.name}，${it.cost} 金币，${it.desc}">${icon(it.icon,'art')}<span class="price nums">${icon('coin')}${it.cost}</span><b>${it.name}</b><small>${it.desc}</small></button>`).join('');
@@ -3312,7 +3578,7 @@ function info(title,html){
  $('#dismiss').onclick=$('#resume').onclick=closeModal;
 }
 function help(){
- info('守住 404 寝室',`<p class="guide"><b>1　布防</b>　选装备再点地图上的加号，顺序也可以反过来。木地板是怪物的路线，放在转角能多打几次。</p><p class="guide"><b>2　守门</b>　点出击后自动攻击。每波可用泡面炸弹，战斗中也能升级。备战时回收返还全部金币，战斗中返还 75%。</p><p class="guide"><b>3　搭配</b>　两件匹配的装备同时在场就能激活组合，位置不限。每波结束可从三件随机补给里选一件。</p><p class="guide"><b>4　获胜</b>　无尽模式看最高到达波次，第二波起留意地图底部的事件提示。其他模式撑过五波且宿舍门还有耐久即可通关。最后一波被宿管阿姨查到会直接失败。</p><p class="guide"><b>5　情报</b>　点路上的怪物可暂停查看特点。怪物图鉴能提前看完十一种烦恼。切到「期末周」迎战六种新烦恼。</p><p>音符控制配乐，喇叭控制音效。<br>电脑键盘用 P 暂停、B 放炸弹。</p>`);
+ info('守住 404 寝室',`<p class="guide"><b>1　布防</b>　选装备再点地图上的加号，顺序也可以反过来。木地板是怪物的路线，放在转角能多打几次。</p><p class="guide"><b>2　守门</b>　点出击后自动攻击。每波可用泡面炸弹，战斗中也能升级。备战时回收返还全部金币，战斗中返还 75%。</p><p class="guide"><b>3　搭配</b>　两件匹配的装备同时在场就能激活组合，位置不限。每波结束可从三件随机补给里选一件。</p><p class="guide"><b>4　获胜</b>　无尽模式看最高到达波次，第二波起留意地图底部的事件提示。其他模式撑过五波且宿舍门还有耐久即可通关。最后一波被宿管阿姨查到会直接失败。</p><p class="guide"><b>5　情报</b>　每次击退后 2.4 秒内再击退就能连击。每波首次 5 连击，全寝装备攻速提升 30%，持续 4 秒。</p><p class="guide"><b>6　图鉴</b>　点路上的怪物可暂停查看特点。怪物图鉴能提前看完十一种烦恼。切到「期末周」迎战六种新烦恼。</p><p>音符控制配乐，喇叭控制音效。<br>电脑键盘用 P 暂停、B 放炸弹。</p>`);
 }
 function recipeMenu(){
  info('组合图鉴',`<p>两件装备同时在场就生效，回收后可能失效。</p>`+recipes.map((r,i)=>`<div class="choice"><div style="display:flex;align-items:center;gap:3px">${icon(items[r.a].icon)}${icon(items[r.b].icon)}</div><div><b>${r.name} · ${combo(i)?'已激活':'未激活'}</b><small>${items[r.a].name} ＋ ${items[r.b].name}<br>${r.text}</small></div></div>`).join(''));
@@ -3376,7 +3642,7 @@ function pause(){
 }
 function offer(){
  const pool=candidates();
- show('gift',`<h2 id="heading">第 ${g.wave+1} 波守住了！</h2><p>获得 ${g.reward} 金币。选一份补给，继续布防。</p>`+pool.slice(0,3).map(b=>`<button class="choice" data-gift="${b.id}">${icon(b.icon)}<span><b>${b.name}</b><small>${b.text}</small></span></button>`).join(''));
+ show('gift',`<h2 id="heading">第 ${g.wave+1} 波守住了！</h2><p>${g.burstUsed?'全寝爆发！':''}本波奖励 ${g.reward} 金币，选一份补给。</p>`+pool.slice(0,3).map(b=>`<button class="choice" data-gift="${b.id}">${icon(b.icon)}<span><b>${b.name}</b><small>${b.text}</small></span></button>`).join(''));
  document.querySelectorAll('[data-gift]').forEach(btn=>btn.onclick=()=>{gift(btn.dataset.gift);closeModal();clearBattle();resetSelection();notice('获得补给 · '+supply(btn.dataset.gift).name);blip(430,940,.18)});
 }
 function clearBattle(){particles.length=0;paintMobs();paintFX(0);$('#banner').hidden=true}
@@ -3386,8 +3652,9 @@ function result(){
  const won=g.phase==='won',wavesDone=score().done;
  const title=won?(g.hp===100?'完美守住 404！':'天亮了，守住了！'):'宿舍门被撞开了';
  const names=recipes.filter((r,i)=>g.ever[i]).map(r=>r.name).join('、')||'无';
- const summary=`《宿舍保卫战》守住 ${wavesDone}${g.mode==='endless'?'':'/5'} 波，击退 ${g.kills} 只，宿舍门剩 ${g.hp} 点耐久。激活过的组合有 ${names}。${cause()}。${badge()}！\n${g.mode==='daily'?challengeURL():playUrl}`;
- show('result',`${icon(won?'cat':(Object.values(enemyDefs).find(e=>e.name===g.cause)||enemyDefs[waves[g.wave].intro]).icon,'fig')}<h2 id="heading">${title}</h2><p>${won?'寝室群里多了三条消息「早餐我包了！」':g.wave===4?'试试在转角升级人字拖，给阿姨留一发泡面炸弹。':'试试先把人字拖和高数课本放在同一条防线上。'}</p><div class="stats">守住 <b>${wavesDone}${g.mode==='endless'?'':'/5'}</b> 波　·　击退 <b>${g.kills}</b> 只<br>门耐久 <b>${g.hp}/100</b>　·　战斗 <b>${Math.round(g.time)}</b> 秒<br>本局组合　<b>${names}</b>${g.mode==='endless'?`<br>本局到达第 ${g.wave+1} 波 · 最高第 ${high} 波`:''}</div>${duel()}${eventSurvey()}<p>${cause()} · ${badge()}</p><div class="pair"><button class="darkBtn" id="scoreCard">生成战绩卡</button><button class="big" style="margin:0;flex:1" id="retry">再来一局</button></div><div class="pair"><button class="darkBtn" id="copy">复制战绩</button><button class="darkBtn" id="resultInvite">邀请室友</button></div>`);
+ const summary=`《宿舍保卫战》${layout.name} · 最高 ${g.peak} 连击！守住 ${wavesDone}${g.mode==='endless'?'':'/5'} 波，击退 ${g.kills} 只，宿舍门剩 ${g.hp} 点耐久。激活过的组合有 ${names}。${cause()}。${badge()}！\n${g.mode==='classic'?playUrl:challengeURL()}`;
+ show('result',`${icon(won?'cat':(Object.values(enemyDefs).find(e=>e.name===g.cause)||enemyDefs[waves[g.wave].intro]).icon,'fig')}<h2 id="heading">${title}</h2><p>${won?'寝室群里多了三条消息「早餐我包了！」':g.wave===4?'试试在转角升级人字拖，给阿姨留一发泡面炸弹。':'试试先把人字拖和高数课本放在同一条防线上。'}</p><div class="stats">守住 <b>${wavesDone}${g.mode==='endless'?'':'/5'}</b> 波　·　击退 <b>${g.kills}</b> 只<br>门耐久 <b>${g.hp}/100</b>　·　战斗 <b>${Math.round(g.time)}</b> 秒<br>本局组合　<b>${names}</b><br>${layout.name}　<b>${g.peak} 连击${g.newChain?' · 新纪录':''}</b>${g.mode==='endless'?`<br>本局到达第 ${g.wave+1} 波 · 最高第 ${high} 波`:''}</div>${duel()}${eventSurvey()}<p>${cause()} · ${badge()}</p><div class="sealResult">${finishTitle()}</div><div class="pair"><button class="darkBtn" id="scoreCard">生成战绩卡</button><button class="big" style="margin:0;flex:1" id="retry">再来一局</button></div><div class="pair"><button class="darkBtn" id="copy">复制战绩</button><button class="darkBtn" id="resultInvite">邀请室友</button></div><button class="nextCampus" id="nextCampus">下一站 · ${campuses[nextCampus()].name}　›</button>`);
+ $('#nextCampus').onclick=()=>restart(nextCampus());
  bindSurvey();$('#scoreCard').onclick=()=>{logPlay('card');showCard()};$('#resultInvite').onclick=openInvite;
  $('#retry').onclick=restart;$('#copy').onclick=async function(){try{await navigator.clipboard.writeText(summary);logPlay('copyScore');this.textContent='已复制战绩'}catch{if(!this.isConnected)return;let area=$('.copybox');if(!area){area=document.createElement('textarea');area.readOnly=true;area.className='copybox';area.value=summary;$('#sheet').append(area)}area.focus();area.select();this.textContent='请长按复制'}};
 }
@@ -3402,6 +3669,8 @@ function frame(now){
    ticking+=dt;
    while(ticking>=1/60&&g.phase==='run'){step(1/60);ticking-=1/60}
    paintMobs();refreshHUD();
+   // 使用游戏时钟显示连击剩余时间。看图鉴、暂停与进入后台都会停表。
+   if(g.hot||g.chain>1)$('#comboFire').style.setProperty('--left',Math.max(0,g.hot?g.hot/4:1-(g.time-g.lastKill)/2.4));
    if(g.phase!=='run')finishWave();
   }
   if(particles.length)paintFX(dt);
@@ -3412,6 +3681,7 @@ function frame(now){
 }
 initShop();selectUI();requestAnimationFrame(frame);
 if(rival)notice(`室友守住 ${rival.done} 波，击退 ${rival.kills} 只，来比比！`,4000);
-else if(params.day)notice('挑战链接版本或成绩无效，已进入经典模式',4000);
+else if(invitedMode&&params.src==='friend')notice(`${layout.name} · 室友${/^\d{1,3}$/.test(params.peak)?'最高 '+Number(params.peak)+' 连击':'邀你挑战'}`,3400);
+else if(!invitedMode&&(params.mode||params.day))notice('挑战链接版本或成绩无效，已进入经典模式',4000);
 
 </script></body></html>
