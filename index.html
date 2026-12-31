@@ -100,6 +100,9 @@ body[data-look=gold] use[href="#a-shoe"]{filter:sepia(1) saturate(5) brightness(
 @media(max-width:840px){.item .reach{font-size:clamp(10px,2.8vw,12px);padding:1px 4px}.item .art{height:clamp(43px,12vw,64px)}}
 @media(min-width:841px) and (max-height:810px){.item .art{width:clamp(45px,8vh,65px);height:clamp(45px,8vh,65px)}}
 @media(max-width:365px) and (max-height:680px){.tray{padding-block:5px;gap:5px}.item{padding-block:1px 4px}.item .art{width:36px;height:36px}.item .reach{margin:0}.big,.skill{min-height:44px}.layout{gap:7px}.below{min-height:34px}.combo button{padding:2px}}
+.pad.suggested .rim{fill:#614c2a;stroke:#ffed90;stroke-width:6}.pad.suggested .plus path{stroke:#fff5ba}
+.pad.suggested .glint{fill:#ffda58}.inspect .zone{color:#ffdf8b;font-weight:800}
+@media(max-width:840px){.inspect .zone{font-size:11px}.inspect .art{height:54px}}
 </style>
 </head>
 <body>
@@ -330,12 +333,15 @@ function objective(){
 
 // 改这里就能调整物价、射程、攻速和伤害。地图和射程统一用 720 × 550 的逻辑坐标。
 const items=[
- {name:'人字拖',icon:'shoe',desc:'高速单攻',cost:60,range:195,flight:.23,cd:.58,dmg:25,tint:['#ffe6a0','#ffad70'],color:'#ffe583'},
- {name:'小电扇',icon:'fan',desc:'群体击退',cost:80,range:165,flight:.20,cd:1.27,dmg:19,tint:['#bcf6ef','#75c8df'],color:'#99f9ff'},
- {name:'高数课本',icon:'book',desc:'范围眩晕',cost:85,range:230,flight:.38,cd:1.68,dmg:34,tint:['#f0d6ff','#b09aec'],color:'#d4afff'},
- {name:'隔夜臭袜',icon:'sock',desc:'持续掉血',cost:70,range:130,flight:.32,cd:1.18,dmg:14,tint:['#e1f5a5','#8bd3a9'],color:'#bdff77'}
+ {name:'人字拖',icon:'shoe',desc:'高速单攻',cost:60,range:195,growth:18,role:'前段速射',flight:.23,cd:.58,dmg:25,tint:['#ffe6a0','#ffad70'],color:'#ffe583'},
+ {name:'小电扇',icon:'fan',desc:'群体击退',cost:80,range:165,growth:14,role:'末段击退',flight:.20,cd:1.27,dmg:19,tint:['#bcf6ef','#75c8df'],color:'#99f9ff'},
+ {name:'高数课本',icon:'book',desc:'范围眩晕',cost:85,range:230,growth:24,role:'黄线强化',threshold:185,flight:.38,cd:1.68,dmg:34,tint:['#f0d6ff','#b09aec'],color:'#d4afff'},
+ {name:'隔夜臭袜',icon:'sock',desc:'持续掉血',cost:70,range:130,growth:8,role:'黄线强化',threshold:105,flight:.32,cd:1.18,dmg:14,tint:['#e1f5a5','#8bd3a9'],color:'#bdff77'}
 ];
-const recipes=[{name:'追魂拖鞋',a:0,b:2,text:'拖鞋命中后弹向附近另一个怪物，造成 75% 伤害。'},{name:'生化风暴',a:1,b:3,text:'电扇把毒风吹向最多 4 只怪，每秒额外造成 12 点基础伤害，持续 3 秒。'}];
+// 共享战斗参数，装备详情、命中特效和战斗结算读取同一数值。
+const combat={bounce:145,ratio:.75,fanCount:4,gust:12,gustTime:3,bookRadius:[90,110],stun:[.48,.65],sockRadius:88,toxin:[14,20],toxinTime:2.85};
+const pushDistance=level=>17+(level-1)*6;
+const recipes=[{name:'追魂拖鞋',a:0,b:2,text:`拖鞋落点 ${combat.bounce} 格内，向最近的另一只怪弹射一次，造成 ${combat.ratio*100}% 伤害。`},{name:'生化风暴',a:1,b:3,text:`电扇把毒风吹向最多 ${combat.fanCount} 只怪，每秒造成 ${combat.gust} 点基础毒伤，持续 ${combat.gustTime} 秒。与臭袜重叠时取较高毒伤。`}];
 
 // 名称、剧情、技能和攻略共用这组定义，战斗与图鉴读取同一套参数。
 const enemyDefs={
@@ -408,7 +414,7 @@ function endlessWave(i){
 }
 function active(i){return waves[g.wave].event===events[i]}
 // 每日挑战以北京时间为界。日期、规则版和波次决定随机序列，不受音效、绘图、暂停影响。
-const version='0.8.0',rulesVersion='3';
+const version='0.9.0',rulesVersion='4';
 function dayAt(ms=Date.now()){return new Date(ms+28800000).toISOString().slice(0,10)}
 function validDay(d){return typeof d==='string'&&/^20\d\d-\d\d-\d\d$/.test(d)&&Number.isFinite(Date.parse(d))&&dayAt(Date.parse(d))===d&&d<=dayAt()}
 function seeded(day,salt){
@@ -428,13 +434,13 @@ function eventWaves(){
 function newGame(mode='classic',day=dayAt()){
  useCampus(mode);
  waves=mode==='night'?eventWaves():mode==='daily'?dailyWaves(day):mode==='endless'?[endlessWave(0)]:mode==='exam'?exam:classic;
- return {mode,day,chain:0,peak:0,lastKill:-10,hot:0,burstUsed:false,phase:'ready',wave:0,hp:100,gold:150,towers:Array(6).fill(null),mobs:[],flights:[],kills:0,spawned:0,next:0,remaining:0,time:0,bombs:1,boosts:[],id:0,ever:[false,false]}}
+ return {mode,day,chain:0,peak:0,lastKill:-10,hot:0,burstUsed:false,phase:'ready',wave:0,hp:100,gold:150,towers:Array(6).fill(null),mobs:[],flights:[],impacts:[],kills:0,spawned:0,next:0,remaining:0,time:0,bombs:1,boosts:[],id:0,ever:[false,false]}}
 let g=newGame();
 const has=id=>g.boosts.includes(id);
 const combo=n=>[recipes[n].a,recipes[n].b].every(type=>g.towers.some(t=>t?.type===type));
 const upgradeCost=t=>t.level===1?55:85;
 const sellPrice=t=>g.phase==='ready'?t.paid:Math.floor(t.paid*.75);
-const rad=t=>items[t.type].range+(t.level-1)*12+(has('reach')?30:0)-(t.type===1&&active(0)?45:0)+(g.extra==='lens'?18:0);
+const rad=t=>items[t.type].range+(t.level-1)*items[t.type].growth+(has('reach')?30:0)-(t.type===1&&active(0)?45:0)+(g.extra==='lens'?18:0);
 const power=t=>[0,1,1.67,2.52][t.level]*(has('dmg')?1.22:1);
 const dmg=t=>Math.round(items[t.type].dmg*power(t)*(t.type===2&&active(2)?1.25:1));
 const cd=t=>items[t.type].cd/(has('rate')?1.25:1)/(g.extra==='oil'?1.15:1)/(g.hot>0?1.3:1);
@@ -491,7 +497,20 @@ function spawn(){
  const e={id:++g.id,k,...d,hp,max:hp,s:0,stun:0,resist:0,shield:!!d.block,raging:false,haste:false,poison:0,dot:0,hit:0,...at(0)};
  g.mobs.push(e);g.next+=w.gap;
 }
-function applyPoison(e,rate,seconds){e.dot=Math.max(e.dot,rate);e.poison=Math.max(e.poison,seconds)}
+// 各档毒伤分别倒计时，只结算当前最强的一档。弱毒不能续上强毒的伤害值。
+function applyPoison(e,rate,seconds){
+ const doses=e.doses||(e.doses=[]),same=doses.find(d=>d.rate===rate);
+ if(same)same.left=Math.max(same.left,seconds);else doses.push({rate,left:seconds});
+ e.dot=Math.max(e.dot,rate);e.poison=Math.max(e.poison,seconds);
+}
+function tickPoison(e,dt){
+ const doses=e.doses;
+ while(dt>1e-9&&doses.length){
+  const slice=Math.min(dt,...doses.map(d=>d.left));e.hp-=e.dot*slice;dt-=slice;
+  for(let i=doses.length-1;i>=0;i--)if((doses[i].left-=slice)<1e-9)doses.splice(i,1);
+  e.dot=Math.max(0,...doses.map(d=>d.rate));e.poison=Math.max(0,...doses.map(d=>d.left));
+ }
+}
 // 护盾只消耗一次。炸弹与持续伤害不触发传单减伤。
 function hurt(e,n,equipment=true){
  if(e.hp<=0)return;
@@ -513,36 +532,56 @@ function stun(e,sec){if(e.resist>0)return;e.stun=sec*(e.stunScale??1);e.resist=e
 const inRange=(tower,enemy)=>dist2(tower,enemy)<=rad(tower)**2;
 function throwItem(from,target,type,n,p,linked,crit,ricochet=false){
  const duration=ricochet ? .16 : items[type].flight;
- g.flights.push({x:from.x,y:from.y,target,type,n,p,linked,crit,ricochet,duration,age:0});
+ // 近投与远投在出手时按直线距离判定，目标移动、升级和回收不改变已发出的攻击。
+ const boosted=strongZone(type,dist2(from,target));
+ const push=type===1?pushDistance(from.level):0;
+ g.flights.push({x:from.x,y:from.y,target,type,n,p,linked,crit,ricochet,duration,age:0,boosted,push});
 }
 function attack(t,targets){
  const a=targets[0],p=power(t),crit=++t.shots%4===0&&has('lucky'),n=dmg(t)*(crit?2:1);
  t.cool=cd(t);effect('shot',t,a,t.type);
  const linked=t.type===0?combo(0):t.type===1&&combo(1);
- for(const e of targets.slice(0,t.type===1?4:1))throwItem(t,e,t.type,n,p,linked,crit);
+ for(const e of targets.slice(0,t.type===1?combat.fanCount:1))throwItem(t,e,t.type,n,p,linked,crit);
+}
+// 只保留最近的短时命中特效，按战斗时钟绘制，暂停时冻结。
+function markImpact(kind,center,r,from,label='',back=null){
+ const stamp=g.time;
+ if(label&&g.impacts.some(m=>m.label===label&&stamp-m.stamp<.48))label='';
+ g.impacts.push({kind,x:center.x,y:center.y,r,sx:from.x,sy:from.y,stamp,label,back});
+ if(g.impacts.length>36)g.impacts.shift();
 }
 function impact(f){
  const {target:a,type,n,p,linked,crit}=f;
  // 先固定命中点。目标半血前跳时，不能拖着整片眩晕或毒雾一起移动。
- if(a.escaped||(a.hp<=0&&type<2))return;
+ if(a.escaped||(a.hp<=0&&type<2&&!(type===0&&linked)))return;
  const center=pt(a.x,a.y);
- if(crit)effect('text',center,'暴击！','#ffef77');
+ if(crit&&a.hp>0)effect('text',center,'暴击！','#ffef77');
  if(type===0){
-  hurt(a,n);effect('burst',center,'#ffdb6e');
+  if(a.hp>0){
+   hurt(a,n);effect('burst',center,'#ffdb6e');
+   markImpact(f.ricochet?'bounce':'shoe',center,32,f,f.ricochet?'追魂弹射':'');
+  }
   if(linked){
-   const b=g.mobs.find(e=>e!==a&&e.hp>0&&dist2(center,e)<145**2);
-   if(b)throwItem(center,b,0,n*.75,p,false,false,true);
+   // 就近选第二只，等距时沿用当前队列顺序。二跳不能触发下一跳。
+   let b=null,best=combat.bounce**2;
+   for(const e of g.mobs){
+    if(e===a||e.hp<=0||e.escaped)continue;
+    const d=dist2(center,e);if(d<best||(!b&&d===best)){b=e;best=d}
+   }
+   if(b)throwItem(center,b,0,n*combat.ratio,p,false,false,true);
   }
  }else if(type===1){
-  hurt(a,n);if(linked)applyPoison(a,12*p,3);
-  a.s=Math.max(0,a.s-(a.knock??17));Object.assign(a,at(a.s));
-  effect('ring',center,34,linked?'#b6ff80':'#94eeff');
+  hurt(a,n);if(linked&&a.hp>0)applyPoison(a,combat.gust*p,combat.gustTime);
+  a.s=Math.max(0,a.s-(a.knock??f.push));Object.assign(a,at(a.s));
+  // 箭头沿实际退路绘制，免击退或卡在入口的怪物不显示虚假位移。
+  const back=dist2(a,center)>0?Math.atan2(a.y-center.y,a.x-center.x):null;
+  markImpact(linked?'storm':'wind',center,38,f,linked?'生化风暴':'',back);
  }else{
-  const book=type===2,radius=book?90:88;
-  for(const e of g.mobs)if(e.hp>0&&dist2(center,e)<radius**2){
-   hurt(e,n);if(book)stun(e,.48);else applyPoison(e,14*p,2.85);
+  const book=type===2,zone=Number(f.boosted),radius=book?combat.bookRadius[zone]:combat.sockRadius;
+  for(const e of g.mobs)if(e.hp>0&&dist2(center,e)<=radius**2){
+   hurt(e,n);if(book)stun(e,combat.stun[zone]);else if(e.hp>0)applyPoison(e,combat.toxin[zone]*p,combat.toxinTime);
   }
-  effect('ring',center,radius,items[type].color);
+  markImpact(book?'book':'sock',center,radius,f,f.boosted?(book?'远投强晕':'近投强毒'):'');
  }
 }
 function advanceFlights(dt){
@@ -565,6 +604,7 @@ function bomb(){
 function step(dt){
  if(g.phase!=='run')return;
  const w=waves[g.wave];g.time+=dt;g.next-=dt;
+ while(g.impacts.length&&g.time-g.impacts[0].stamp>=.58)g.impacts.shift();
  if(g.time-g.lastKill>2.4+1e-8)g.chain=0;
  if(g.hot>0){g.hot-=dt;if(g.hot<1e-8){g.hot=0;for(const t of g.towers)if(t)t.cool*=1.3}}
  if(g.spawned<w.line.length&&g.next<=0)spawn();
@@ -573,13 +613,13 @@ function step(dt){
   if(e.hp<=0)continue;
   e.hit=Math.max(0,e.hit-dt);e.resist=Math.max(0,e.resist-dt);
   if(e.regen&&e.poison<=0)e.hp=Math.min(e.max,e.hp+dt*e.regen);
-  if(e.poison>0){e.hp-=Math.min(e.poison,dt)*e.dot;e.poison-=dt;if(e.poison<=0)e.dot=0}
+  if(e.poison>0)tickPoison(e,dt);
   if(e.hp<=0)continue;
   checkRush(e);if(e.stun>0)e.stun-=dt;else e.s+=speedOf(e)*dt;
   Object.assign(e,at(e.s));
   if(e.s>=lengthOfPath){e.escaped=true;e.hp=0;const lost=Math.min(g.gold,e.drain||0);g.gold-=lost;
    if(lost)effect('text',pt(e.x-86,e.y-22),'−'+lost+' 金币','#ffdb79');
-   g.hp=Math.max(0,g.hp-e.hurt);effect('breach',e,e.hurt);if(g.hp<=0){g.cause=e.name;g.phase='lost';g.flights.length=0;return}}
+   g.hp=Math.max(0,g.hp-e.hurt);effect('breach',e,e.hurt);if(g.hp<=0){g.cause=e.name;g.phase='lost';g.flights.length=0;g.impacts.length=0;return}}
  }
  g.mobs.sort((a,b)=>b.s-a.s);
  advanceFlights(dt);
@@ -594,7 +634,7 @@ function step(dt){
  });
  updateAuras();
  if(g.remaining===0){
-  g.flights.length=0;
+  g.flights.length=0;g.impacts.length=0;
   if(g.mode!=='endless'&&g.wave===waves.length-1)g.phase='won';
   else{
    // 极端情况下清空了装备、金币也花光，室友补足一件基础装备的钱，避免无法出击。
@@ -619,6 +659,79 @@ function parseChallenge(q){
  return hp<=100&&(done===5)===(hp>0)&&kills<=limit?{day:q.day,done,kills,hp}:null;
 }
 
+// 这套距离同时驱动预览、落点加成和推荐位。脱离射程的目标不会进入发射队列。
+function strongZone(type,d2){
+ const limit=items[type].threshold;
+ return type===2?d2>=limit*limit:type===3&&d2<=limit*limit;
+}
+function tactics(t){
+ switch(t.type){
+  case 0:return combo(0)?'弹射伤害 75%':'配课本可弹射';
+  case 1:return combo(1)?'毒风持续 3 秒':'配臭袜可吹毒风';
+  case 2:return `≥${items[2].threshold} 格强晕`;
+  case 3:return `≤${items[3].threshold} 格强毒`;
+ }
+}
+function placementTip(type){
+ const i=suggestedSeat(type),r=rad({type,level:1});
+ if(i<0)return '没有可用空位';
+ if(type>=2&&!positions(type,r)[i].enhanced)return '此处仅普通攻击 · '+tactics({type});
+ if(type===1&&g.towers.some(t=>t?.type===3))return '配合臭袜 · 绿色毒风击退';
+ return items[type].role+' · '+tactics({type});
+}
+// 每个地图、装备、实际射程仅扫描一次。用路程而非像素面积衡量能守住的路段。
+const placementCache=new Map();
+function positions(type,radius){
+ const key=[g.mode,type,radius].join(':');
+ if(placementCache.has(key))return placementCache.get(key);
+ const result=seats.map(([x,y],i)=>{
+  const pad={x,y},segments=[];let count=0,enhanced=0,score=0,last=-2;
+  for(let s=0;s<track.length;s++){
+   const d2=dist2(track[s],pad);if(d2>radius**2)continue;
+   const bonus=strongZone(type,d2);
+   if(s!==last+1||segments[segments.length-1].bonus!==bonus)segments.push({start:s,end:s,bonus});
+   else segments[segments.length-1].end=s;
+   count++;if(bonus)enhanced++;last=s;
+   // 拖鞋偏向先手，风扇偏向门前，课本与臭袜优先覆盖强化区。
+   // 课本射程大，重视外围强化带。臭袜近战也需兼顾弯道上的普通覆盖。
+   if(type===0)score+=1.4-s/lengthOfPath;
+   else if(type===1)score+=.25+2*s/lengthOfPath;
+   else score+=bonus?(type===2?5:3):1;
+  }
+  return {i,segments,count,enhanced,score,percent:Math.round(count*100/track.length)};
+ });
+ placementCache.set(key,result);return result;
+}
+function suggestedSeat(type){
+ if(type<0)return -1;
+ const options=positions(type,rad({type,level:1}));let best=-1,top=-1;
+ // 组毒风时尽量让两件装备在同一批怪上出手。按普通怪走过一轮毒伤的路程折算间距。
+ const pair=type===1?3:type===3?1:-1,starts=[];
+ if(pair>=0)for(const t of g.towers)if(t?.type===pair){
+  const first=positions(pair,rad(t))[t.slot].segments[0];if(first)starts.push(first.start);
+ }
+ for(const p of options){
+  if(g.towers[p.i]||!p.count)continue;
+  let score=p.score;
+  if(starts.length){
+   const gap=Math.min(...starts.map(s=>{
+    const lag=(p.segments[0].start-s)*(type===1?1:-1);
+    return Math.abs(lag)*(lag>0?1.5:1);
+   }));
+   score/=1+(gap/(enemyDefs.p.speed*combat.toxinTime))**2;
+  }
+  if(score>top){best=p.i;top=score}
+ }
+ return best;
+}
+// 网页和小游戏共用折线段，首末点保留，避免边界预览跨过圈外路段。
+function eachSection(section,visit){
+ const {start,end}=section;
+ visit(track[start],true);
+ for(let n=start+5;n<end;n+=5)visit(track[n],false);
+ if(end>start)visit(track[end],false);
+}
+
 
 
 // 网页和小游戏在同一逻辑坐标绘制。飞行进度只读战斗时钟，渲染不参与伤害或随机序列。
@@ -637,14 +750,22 @@ function drawWind(c,f,angle){
  for(const [color,width] of [[edge,10],[tint,6],['#ffffe7',2.6]]){c.lineWidth=width;c.strokeStyle=color;c.stroke()}
 }
 function drawFlights(c,atlas,reduce=false){
+ drawImpacts(c,reduce);
  for(const f of g.flights){
   if(f.target.escaped)continue;
   const u=Math.min(1,f.age/f.duration),[x,y]=flightPoint(f,u),type=f.type;
   c.save();c.lineCap='round';c.lineJoin='round';
   if(type===1){
-   c.translate(x,y);drawWind(c,f,Math.atan2(f.target.y-f.y,f.target.x-f.x));c.restore();continue;
+   c.translate(x,y);
+   if(f.linked&&!reduce){
+    for(let j=0;j<5;j++){
+     c.beginPath();c.arc(Math.cos(j*2.4+u*3)*28,Math.sin(j*2.4+u*3)*23,3+j%3,0,Math.PI*2);
+     c.fillStyle='#a4ff65';c.fill();c.strokeStyle='#327442';c.lineWidth=2;c.stroke();
+    }
+   }
+   drawWind(c,f,Math.atan2(f.target.y-f.y,f.target.x-f.x));c.restore();continue;
   }
-  const color=items[type].color;
+  const color=f.ricochet?'#ffaf35':items[type].color;
   if(!reduce){
    // 拖鞋的金色弧线、课本飘出的纸页和袜子身后的毒泡。
    for(let j=5;j>0;j--){
@@ -661,9 +782,58 @@ function drawFlights(c,atlas,reduce=false){
    const spin=type===0?Math.PI*2*u:type===2?-.58+u*1.48:Math.sin(u*Math.PI*2)*.8;
    c.rotate(spin*(f.target.x>f.x?1:-1));
   }
-  const size=(f.ricochet?40:[47,0,50,48][type])*(reduce?1:1+.13*Math.sin(u*Math.PI));
+  const size=(f.ricochet?51:[47,0,50,48][type])*(reduce?1:1+.13*Math.sin(u*Math.PI));
   if(atlas)c.drawImage(atlas,type*100,0,100,100,-size/2,-size/2,size,size);
   else{c.fillStyle=color;c.beginPath();c.arc(0,0,8,0,Math.PI*2);c.fill()}
+  c.restore();
+ }
+}
+
+// 命中符号用与投掷物相同的配色。弹射保留两次落点间的线，毒风标记在击退前的位置。
+function drawImpacts(c,reduce){
+ const labels=[];
+ for(const m of g.impacts){
+  const t=Math.min(1,(g.time-m.stamp)/.58),fade=Math.min(1,(1-t)*2.4);
+  const {kind,x,y,r}=m,ink='#231a40',color={shoe:'#ffdf6a',bounce:'#ffe978',wind:'#93f9ff',storm:'#a8ff63',book:'#e2bcff',sock:'#bcfe72'}[kind];
+  c.save();c.translate(x,y);c.lineCap='round';c.lineJoin='round';c.globalAlpha=fade;
+  const size=reduce?r:r*(1-(1-t)**4);
+  function line(width=4){c.strokeStyle=ink;c.lineWidth=width+3;c.stroke();c.strokeStyle=color;c.lineWidth=width;c.stroke()}
+  if(kind==='bounce'){
+   const dx=m.sx-x,dy=m.sy-y;
+   c.beginPath();c.moveTo(dx,dy-9);c.quadraticCurveTo(dx/2,dy/2-45,0,-9);line(5);
+   c.beginPath();c.arc(dx,dy-9,7,0,Math.PI*2);c.fillStyle='#fffadd';c.fill();
+  }
+  if(kind==='shoe'||kind==='bounce'){
+   c.beginPath();for(let j=0;j<8;j++){
+    const a=j*Math.PI/4+.25,d=12+size*.6;c.moveTo(d*Math.cos(a),d*Math.sin(a)-9);c.lineTo((d+10)*Math.cos(a),(d+10)*Math.sin(a)-9);
+   }line(kind==='bounce'?5:3);
+  }else if((kind==='wind'||kind==='storm')&&m.back!==null){
+   c.save();c.rotate(m.back);
+   for(let j=-1;j<=1;j++){
+    const z=size-18-Math.abs(j)*10;c.beginPath();c.moveTo(z-29,j*14);c.lineTo(z+4,j*14);c.lineTo(z-4,j*14-6);c.moveTo(z+4,j*14);c.lineTo(z-4,j*14+6);line(3);
+   }c.restore();
+  }
+  if(kind==='wind'&&m.back===null){c.beginPath();c.arc(0,0,size*.65,0,Math.PI*2);line(3)}
+  if(kind==='sock'||kind==='book'||kind==='storm'){
+   c.beginPath();c.arc(0,0,size,0,Math.PI*2);c.fillStyle=color;c.globalAlpha=fade*.19;c.fill();c.globalAlpha=fade*.82;line(3);
+   if(!reduce)for(let j=0;j<6;j++){
+    const a=j*Math.PI/3+.6;c.save();c.translate(Math.cos(a)*size*.8,Math.sin(a)*size*.8-t*21);
+    if(kind==='book'){
+     c.rotate(a+t*3);c.fillStyle='#fff9e5';c.fillRect(-7,-9,14,18);c.fillStyle='#9969d9';c.fillRect(-4,-5,8,2);c.fillRect(-4,0,6,2);
+    }else{
+     c.beginPath();c.arc(0,0,4+j%3*2,0,Math.PI*2);c.fillStyle='#72c931';c.fill();c.strokeStyle='#edffb5';c.lineWidth=2;c.stroke();c.fillStyle='#fff';c.fillRect(-2,-3,3,3);
+    }c.restore();
+   }
+  }
+  if(m.label){
+   // 同一批怪同时中毒、击退或被砸晕时，给相邻的文字分行。
+   const lx=Math.max(67,Math.min(653,x)),base=Math.max(34,y-52-(reduce?0:24*t));
+   const ly=[base,base-34,base-68,y+46,y+80].find(v=>v>=20&&v<=530&&!labels.some(q=>Math.abs(q.x-lx)<110&&Math.abs(q.y-v)<31));
+   if(ly===undefined){c.restore();continue}
+   labels.push({x:lx,y:ly});const xx=lx-x,yy=ly-y;
+   c.globalAlpha=fade;c.font='900 24px sans-serif';c.textAlign='center';c.textBaseline='middle';c.strokeStyle=ink;c.lineWidth=7;c.fillStyle=color;
+   c.strokeText(m.label,xx,yy);c.fillText(m.label,xx,yy);
+  }
   c.restore();
  }
 }
@@ -778,30 +948,39 @@ let selected=-1,slot=-1,speed=1,muted=false,audio=null;
 const dialog=$('#overlay'),fx=$('#fx'),ctx=fx.getContext('2d');ctx.scale(2,2);
 const enemyNodes=new Map(),particles=[];
 function paintPads(){
+ const best=suggestedSeat(selected);
  let html=`<g pointer-events="none"><defs><clipPath id="aimClip"><circle id="aimArea" r="0"/></clipPath></defs>
  <circle id="radius" r="0" fill-opacity=".14" stroke-dasharray="10 6" stroke-width="3.5"/>
- <use id="aimRoad" href="#route" clip-path="url(#aimClip)" stroke-width="15" stroke-opacity=".64" fill="none"/></g>`;
+ <use id="aimRoad" href="#route" clip-path="url(#aimClip)" stroke-width="15" stroke-opacity=".69" fill="none"/>
+ <path id="powerEdge" fill="none" stroke="#282044" stroke-width="13" stroke-linecap="round"/>
+ <path id="powerRoad" fill="none" stroke="#fff79d" stroke-width="8" stroke-linecap="round"/></g>`;
  seats.forEach(([x,y],i)=>{
  const t=g.towers[i],spec=t&&items[t.type];
  const stars=t?Array.from({length:t.level},(_,n)=>`<use href="#a-star" transform="translate(${(n-(t.level-1)/2)*17-10} 14) scale(.2)"/>`).join(''):'';
- html+=`<g data-pad="${i}" transform="translate(${x} ${y})" class="pad ${t?'built':'empty'} ${slot===i?'active':''}" role="button" tabindex="0" aria-label="${i+1} 号位置，${t?spec.name+t.level+'级':'空位'}"><ellipse rx="39" ry="21" cy="16" fill="#191831" opacity=".62"/><circle class="glint" r="39" fill="#ffdf72"/><circle r="34" cy="4" fill="#242445" stroke="#191a37" stroke-width="4"/><circle class="rim" r="33" fill="${t?spec.tint[1]:'#35375c'}" stroke="${t?spec.tint[0]:'#9291be'}" stroke-width="3.5"/><g class="plus"><circle r="25.5" fill="none" stroke="#777ead" stroke-width="2.4" stroke-dasharray="5 5"/><path d="M-11 0H11M0-11V11" stroke="#99f0de" stroke-width="8" stroke-linecap="round"/></g><g class="gear">${t?`<use href="#a-${spec.icon}" transform="translate(-31 -40) scale(.62)"/>${stars}`:''}</g><circle r="42" fill="transparent"/></g>`;
+ html+=`<g data-pad="${i}" transform="translate(${x} ${y})" class="pad ${t?'built':'empty'} ${slot===i?'active':''} ${i===best?'suggested':''}" role="button" tabindex="0" aria-label="${i+1} 号位置，${t?spec.name+t.level+'级':i===best?'推荐空位':'空位'}"><ellipse rx="39" ry="21" cy="16" fill="#191831" opacity=".62"/><circle class="glint" r="39" fill="#ffdf72"/><circle r="34" cy="4" fill="#242445" stroke="#191a37" stroke-width="4"/><circle class="rim" r="33" fill="${t?spec.tint[1]:'#35375c'}" stroke="${t?spec.tint[0]:'#9291be'}" stroke-width="3.5"/><g class="plus"><circle r="25.5" fill="none" stroke="#777ead" stroke-width="2.4" stroke-dasharray="5 5"/><path d="M-11 0H11M0-11V11" stroke="#99f0de" stroke-width="8" stroke-linecap="round"/></g><g class="gear">${t?`<use href="#a-${spec.icon}" transform="translate(-31 -40) scale(.62)"/>${stars}`:''}</g>${i===best?`<g pointer-events="none"><rect x="-42" y="-60" width="84" height="31" rx="14" fill="#ffe57b" stroke="#211939" stroke-width="4"/><text x="0" y="-37" font-size="23" text-anchor="middle" font-weight="900" fill="#302141">推荐</text></g>`:''}<circle r="42" fill="transparent"/></g>`;
  });
  $('#pads').innerHTML=html;$('#pads').classList.toggle('selecting',selected>=0);
  radiusAt(slot);
 }
-// 手机上选装备时也能预览。默认展示首个空位，悬停另一位置时跟随鼠标。
+// 手机上默认预览推荐位。鼠标悬停其他空位时，强化路段与射程一起刷新。
 function radiusAt(i){
- if(i<0&&selected>=0)i=g.towers.indexOf(null);
+ if(selected>=0&&(i<0||g.towers[i]))i=suggestedSeat(selected);
  const t=g.towers[i]||(selected>=0?{type:selected,level:1}:null);
  const radius=i>=0&&t?rad(t):0;
  for(const ring of [$('#radius'),$('#aimArea')]){
   ring.setAttribute('r',radius);
   if(radius){ring.setAttribute('cx',seats[i][0]);ring.setAttribute('cy',seats[i][1])}
  }
+ let path='';
  if(radius){
+  const plan=positions(t.type,radius)[i];
+  for(const segment of plan.segments)if(segment.bonus)eachSection(segment,(p,start)=>{
+   path+=(start?'M':'L')+p.x.toFixed(1)+' '+p.y.toFixed(1);
+  });
   const color=items[t.type].color;
   $('#radius').setAttribute('stroke',color);$('#radius').setAttribute('fill',color);$('#aimRoad').setAttribute('stroke',color);
  }
+ for(const id of ['#powerRoad','#powerEdge'])$(id).setAttribute('d',path);
 }
 function paintMobs(){
  const live=new Set();
@@ -1032,7 +1211,7 @@ const store={
  set(key,value){try{localStorage.setItem('404.'+key,value);return true}catch{return false}}
 };
 const highKey='high.'+rulesVersion;
-const previousHigh=Number(store.get('high'));
+const previousHigh=Math.max(0,...['high','high.3'].map(k=>Number(store.get(k))).filter(Number.isSafeInteger));
 let high=Number(store.get(highKey));
 if(!Number.isSafeInteger(high)||high<0)high=0;
 function remember(){
@@ -1048,7 +1227,7 @@ const medals={first:'首次守住五波',perfect:'满耐久通关',pair:'首次�
 const historyKey='scores.'+rulesVersion;
 const records=readJSON(historyKey)||{};
 // 旧版成绩单独保留，不参与新规则比较。成就可以沿用。
-const previous=[1,2].map(n=>readJSON('scores.'+n)||{});
+const previous=[1,2,3].map(n=>readJSON('scores.'+n)||{});
 const validMode=k=>Object.prototype.hasOwnProperty.call(campuses,k)||validDay(k);
 const stamps=new Set([records,...previous].flatMap(r=>Array.isArray(r.stamps)?r.stamps.filter(k=>typeof k==='string'&&validMode(k)):[]));
 const topChains=Object.fromEntries(Object.entries(records.chains||{}).filter(([k,v])=>validMode(k)&&Number.isSafeInteger(v)&&v>0));
@@ -3577,8 +3756,8 @@ function refreshHUD(force=false){
  if(t&&$('#interval'))$('#interval').textContent=cd(t).toFixed(2);
  if(t&&$('#sell'))$('#sell').textContent=`回收 +${sellPrice(t)}`;
  let tip='';
- if(t)tip=`<b>${items[t.type].name}</b> · 射程 ${rad(t)}，亮起的路段可攻击。`;
- else if(selected>=0)tip=`<b>${items[selected].name}</b> · 射程 ${rad({type:selected,level:1})}，点 <b>＋</b> 放置。`;
+ if(t)tip=`<b>${tactics(t)}</b> · 覆盖路线 ${positions(t.type,rad(t))[slot].percent}%`;
+ else if(selected>=0)tip=placementTip(selected);
  else if(slot>=0)tip='位置选好了，点一件<b>寝室装备</b>放上去。';
  else if(running)tip=boss?'阿姨查到就输了！优先升级<b>人字拖</b>。':g.bombs?'点<b>怪物</b>看特点，怪多时放<b>泡面炸弹</b>。':'战斗中也能添置装备，点装备可升级。';
  else if(!g.towers.some(Boolean))tip=g.mode==='classic'?'选一件<b>装备</b>，再点地图上的 <b>＋</b> 布防。':`<b>集章</b> · ${goal().target}。点地图名看攻略。`;
@@ -3599,8 +3778,9 @@ function selectUI(){
  $('#trayTitle').textContent=t?'装备详情':slot>=0?'选择装备':'寝室装备';
  $('#recipes').textContent=slot>=0||selected>=0?'取消选择':'组合图鉴';
  if(t){
-  const spec=items[t.type];
-  inspect.innerHTML=icon(spec.icon,'art')+`<strong>${spec.name} <span style="color:#ffd259">${'★'.repeat(t.level)}</span></strong><p>${spec.desc} · 伤害 ${dmg(t)} · 射程 ${rad(t)}<br>每 <span id="interval">${cd(t).toFixed(2)}</span> 秒攻击一次</p><div class="row"><button id="sell">回收 +${sellPrice(t)}</button><button id="upgrade">${t.level===3?'已满级':'升级 −'+upgradeCost(t)}</button></div>`;
+  const spec=items[t.type],next=t.level<3?` → ${rad({...t,level:t.level+1})}`:'';
+  const note=[combo(0)?`落点 ${combat.bounce} 格内弹射一次`:'放在前段，优先破盾',`最多 ${combat.fanCount} 只 · 基础击退 ${pushDistance(t.level)} 格`,`远投范围 ${combat.bookRadius[1]} · 晕 ${combat.stun[1]} 秒`,`近投毒伤 ${+(combat.toxin[1]*power(t)).toFixed(1)}/秒 · 持续 ${combat.toxinTime} 秒`][t.type];
+  inspect.innerHTML=icon(spec.icon,'art')+`<strong>${spec.name} <span style="color:#ffd259">${'★'.repeat(t.level)}</span></strong><p>${spec.desc} · 伤害 ${dmg(t)} · 射程 ${rad(t)}${next}<br>每 <span id="interval">${cd(t).toFixed(2)}</span> 秒攻击一次<br><span class="zone">${note}</span></p><div class="row"><button id="sell">回收 +${sellPrice(t)}</button><button id="upgrade">${t.level===3?'已满级':'升级 −'+upgradeCost(t)}</button></div>`;
   $('#sell').onclick=()=>{if(sell(slot)){selected=slot=-1;selectUI();blip(370,580)}};
   $('#upgrade').onclick=()=>{if(upgrade(slot)){effect('ring',g.towers[slot],59,'#ffde6a');blip(460,1020,.18);selectUI()}};
  }else inspect.innerHTML='';
@@ -3677,10 +3857,10 @@ function info(title,html){
  $('#dismiss').onclick=$('#resume').onclick=closeModal;
 }
 function help(){
- info('守住 404 寝室',`<p class="guide"><b>1　布防</b>　选装备再点地图上的加号，顺序也可以反过来。选中后亮起的是能瞄准的路段。臭袜守弯道，风扇推怪，人字拖快速追击，高数课本远距离砸晕一群。</p><p class="guide"><b>2　守门</b>　点出击后自动攻击，投掷物飞到才命中。每波可用泡面炸弹，战斗中也能升级。备战时回收返还全部金币，战斗中返还 75%。</p><p class="guide"><b>3　搭配</b>　两件匹配的装备同时在场就能激活组合，位置不限。每波结束可从三件随机补给里选一件。</p><p class="guide"><b>4　获胜</b>　无尽模式看最高到达波次，第二波起留意地图底部的事件提示。其他模式撑过五波且宿舍门还有耐久即可通关。最后一波被宿管阿姨查到会直接失败。</p><p class="guide"><b>5　情报</b>　每次击退后 2.4 秒内再击退就能连击。每波首次 5 连击，全寝装备攻速提升 30%，持续 4 秒。</p><p class="guide"><b>6　图鉴</b>　点路上的怪物可暂停查看特点。怪物图鉴能提前看完十一种烦恼。切到「期末周」迎战六种新烦恼。</p><p>音符控制配乐，喇叭控制音效。<br>电脑键盘用 P 暂停、B 放炸弹。</p>`);
+ info('守住 404 寝室',`<p class="guide"><b>1　布防</b>　选装备再点地图上的加号，顺序也可以反过来。推荐位按当前空位和路线计算，也可自由布防。亮起的是可攻击路段，黄线表示强化区。距离按出手时计算，臭袜在 105 格内每秒基础毒伤 14 → 20，课本在 185 格外（含）眩晕 0.48 → 0.65 秒，范围 90 → 110。风扇升级推得更远，拖鞋快速追击。</p><p class="guide"><b>2　守门</b>　点出击后自动攻击，投掷物飞到才命中。每波可用泡面炸弹，战斗中也能升级。备战时回收返还全部金币，战斗中返还 75%。</p><p class="guide"><b>3　搭配</b>　两件匹配的装备同时在场就能激活组合，位置不限。每波结束可从三件随机补给里选一件。</p><p class="guide"><b>4　获胜</b>　无尽模式看最高到达波次，第二波起留意地图底部的事件提示。其他模式撑过五波且宿舍门还有耐久即可通关。最后一波被宿管阿姨查到会直接失败。</p><p class="guide"><b>5　情报</b>　每次击退后 2.4 秒内再击退就能连击。每波首次 5 连击，全寝装备攻速提升 30%，持续 4 秒。</p><p class="guide"><b>6　图鉴</b>　点路上的怪物可暂停查看特点。怪物图鉴能提前看完十一种烦恼。切到「期末周」迎战六种新烦恼。</p><p>音符控制配乐，喇叭控制音效。<br>电脑键盘用 P 暂停、B 放炸弹。</p>`);
 }
 function recipeMenu(){
- info('组合图鉴',`<p>两件装备同时在场就生效，回收后可能失效。</p>`+recipes.map((r,i)=>`<div class="choice"><div style="display:flex;align-items:center;gap:3px">${icon(items[r.a].icon)}${icon(items[r.b].icon)}</div><div><b>${r.name} · ${combo(i)?'已激活':'未激活'}</b><small>${items[r.a].name} ＋ ${items[r.b].name}<br>${r.text}</small></div></div>`).join(''));
+ info('组合图鉴',`<p>两件装备同时在场即生效，位置不限。回收不影响已发出的攻击。</p>`+recipes.map((r,i)=>`<div class="choice"><div style="display:flex;align-items:center;gap:3px">${icon(items[r.a].icon)}${icon(items[r.b].icon)}</div><div><b>${r.name} · ${combo(i)?'已激活':'未激活'}</b><small>${items[r.a].name} ＋ ${items[r.b].name}<br>${r.text}</small></div></div>`).join(''));
 }
 // 从图鉴查看时使用本波或首次登场的数值，从战场点开时使用这只怪物的实时状态。
 function waveMenu(){
@@ -3772,9 +3952,9 @@ function frame(now){
    if(g.hot||g.chain>1)$('#comboFire').style.setProperty('--left',Math.max(0,g.hot?g.hot/4:1-(g.time-g.lastKill)/2.4));
    if(g.phase!=='run')finishWave();
   }
-  if(particles.length||g.flights.length)paintFX(dt);
+  if(particles.length||g.flights.length||g.impacts.length)paintFX(dt);
   else if(frame.dirty)paintFX(0);
-  frame.dirty=particles.length>0||g.flights.length>0;
+  frame.dirty=particles.length>0||g.flights.length>0||g.impacts.length>0;
  }
  requestAnimationFrame(frame);
 }
