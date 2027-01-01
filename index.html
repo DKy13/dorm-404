@@ -103,6 +103,17 @@ body[data-look=gold] use[href="#a-shoe"]{filter:sepia(1) saturate(5) brightness(
 .pad.suggested .rim{fill:#614c2a;stroke:#ffed90;stroke-width:6}.pad.suggested .plus path{stroke:#fff5ba}
 .pad.suggested .glint{fill:#ffda58}.inspect .zone{color:#ffdf8b;font-weight:800}
 @media(max-width:840px){.inspect .zone{font-size:11px}.inspect .art{height:54px}}
+/* 三张手牌共用一套排版，窄屏允许说明折行，换牌和持有金币同时可见。 */
+#trickBook{color:#a1f6dc;gap:3px;background:#193c4f;border:1px solid #468b8a}#trickBook .ico{width:18px;height:18px}
+.sheet:has(.draft){padding:19px 17px 16px}.draft .receipt,.draft footer,.perk strong{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.draft .receipt{color:#95efdc;font-size:13px}.receipt span:last-child,.draft footer b{color:#ffda78}.draft h2{text-align:left;font-size:24px;margin:8px 0 3px}.draft p{text-align:left;font-size:13px;color:#ced4f6}
+.draft .perk,.catalog .perk{display:grid;grid-template-columns:54px 1fr;gap:11px;padding:12px;background:linear-gradient(125deg,#454e84,#393d6a);border:1.5px solid #747eb6;border-radius:17px;box-shadow:0 3px 0 #191937,inset 0 2px #ffffff13;width:100%;margin-top:11px;text-align:left;align-items:center;line-height:1.38}
+.perk .token{display:grid;place-items:center;width:54px;height:54px;border-radius:17px;background:#23264b8f;transform:rotate(-6deg)}.perk svg.ico{width:48px;height:48px}.perk strong{font-size:17px;color:#fff8df;flex-wrap:wrap;gap:3px}.perk small{font-size:14px;color:#f1f1ff;display:block;margin:4px 0;font-weight:550}.perk em{font-style:normal;color:#b5f9e8;font-size:11px;background:#173749;border-radius:7px;padding:3px 6px;white-space:nowrap}.perk .giftLine{font-size:12px;font-weight:750;color:#ffe4a0;display:block}.perk .dormant{color:#c8cef8;font-size:12px}
+.perk.up{border-color:#69d6ca;background:linear-gradient(130deg,#28546c,#363967)}.perk.rare{border-color:#ffd36c;background:radial-gradient(ellipse at top left,#925635,#563754 61%,#473151)}.rare .token{background:#41253f9e;box-shadow:0 0 19px #ffae5652}.rare strong,.rare .giftLine{color:#ffe694}.rare em{background:#ffdc7d;color:#47272b}
+.draft footer{margin-top:15px;font-size:13px}.draft footer button{background:#e0e6ff;color:#29274e;padding:9px 14px;min-height:40px;border-radius:12px}.draft footer button:disabled{opacity:.65}.catalog .perk{box-shadow:none;padding:9px;margin-top:8px}.catalog small{margin-bottom:0}.catalog h3{text-align:left;margin-top:16px;font-size:15px;color:#9ef0da}.catalog .locked{background:#303456;border-color:#515982}.catalog .locked .token{filter:grayscale(1);opacity:.62}.below p.alarm{color:#ffdf91;font-weight:900}#go.danger{box-shadow:inset 0 0 0 2px #ff946c}#go.danger:before{background:#9c495b}
+@media(max-width:370px),(max-height:670px){.sheet:has(.draft){padding:12px}.draft .perk,.catalog .perk{grid-template-columns:38px 1fr;gap:8px;padding:8px;margin-top:9px}.perk .token{width:38px;height:42px;border-radius:12px}.perk svg.ico{width:37px;height:37px}.perk small{font-size:12px}.perk strong{font-size:15px}.perk .giftLine,.perk em{font-size:11px}.draft h2{font-size:20px}.draft footer{margin-top:12px}.draft .receipt,.draft p{font-size:12px}}
+@media(max-width:345px){#trickBook .ico{display:none}.trayHead{gap:3px}}
+.draft h2:focus{outline:none}
 </style>
 </head>
 <body>
@@ -258,7 +269,7 @@ body[data-look=gold] use[href="#a-shoe"]{filter:sepia(1) saturate(5) brightness(
 <div class="below flex"><svg class="ico" viewBox="0 0 100 100"><use href="#a-cat"/></svg><p id="hint"></p><span class="spacer"></span><button class="mini" id="waveInfo"><svg class="ico" viewBox="0 0 100 100" aria-hidden="true"><use href="#a-list"/></svg>怪物图鉴</button></div>
 </section>
 <aside class="panel tray">
-<div class="trayHead flex"><h2 class="flex"><svg class="ico" viewBox="0 0 100 100"><use href="#a-bag"/></svg><span id="trayTitle">寝室装备</span></h2><button class="link" id="invite" aria-haspopup="dialog"><svg class="send" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9 21 3 15 21 11 13Z M11 13 21 3"/></svg>邀请室友</button><button class="link" id="recipes">组合图鉴</button></div>
+<div class="trayHead flex"><button id="trickBook" class="link" aria-haspopup="dialog"><svg class="ico" viewBox="0 0 100 100"><use href="#a-star"/></svg><span id="trayTitle">怪招 0</span> ›</button><button class="link" id="invite" aria-haspopup="dialog"><svg class="send" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9 21 3 15 21 11 13Z M11 13 21 3"/></svg>邀请室友</button><button class="link" id="recipes">组合图鉴</button></div>
 <div id="shop" class="shop"></div><div id="inspect" class="inspect" hidden></div>
 <div class="combo" id="combo"></div>
 <button id="skill" class="skill" title="每波一次，全屏轰炸"><svg class="ico" viewBox="0 0 100 100"><use href="#a-ramen"/></svg><span>泡面炸弹<small id="skillDesc">全屏伤害 · 每波一次</small></span><i id="skillState">待战</i></button>
@@ -404,17 +415,27 @@ const boosts=[
  {id:'fix',icon:'shield',name:'加固门板',text:'立即修复 40 点耐久，上限 100。'},
  {id:'lucky',icon:'star',name:'考神附体',text:'每第 4 次攻击造成双倍直接伤害。'}
 ];
-// 无尽每五波换一套阵容，保持怪物数量有界。第六波起提高生命基准，缩短间隔。
+// 前五波保留教学。之后每两波增加一名普通怪，按整波分配生命，避免换阵时突然变成八只弱怪。
 const events=['临时停电 · 电扇射程 −45','赶早八 · 全体移速 +12%','晚自习 · 课本伤害 +25%'];
 function endlessWave(i){
- const w=(Math.floor(i/5)%2?exam:classic)[i%5];
- const hp={...w.hp};
- if(i>=5)for(const k in hp)hp[k]=Math.round((exam[4].hp[k]||classic[4].hp[k])*(1.18**(i-4)));
- return {...w,hp,gap:i<5?w.gap:Math.max(.42,.86-(i-5)*.035),event:i?events[Math.floor(Math.random()*events.length)]:''};
+ const phase=i%5,finalsWeek=Math.floor(i/5)%2,w=(finalsWeek?exam:classic)[phase];
+ const event=i?events[Math.floor(Math.random()*events.length)]:'';
+ if(i<5)return {...w,hp:{...w.hp},event};
+ const n=i-4,count=Math.min(30,14+Math.floor(n/2));
+ const mix=finalsWeek?'qepnlwdpserptw':'prpsptrpprstpp';
+ const offset=phase*3,normal=mix.repeat(4).slice(offset,offset+count);
+ // 固定各类型相对强度。首领单独成长，避免叠加整波倍率和仅单体可打的时间差。
+ const base=exam[4].hp,hp={};
+ const initial=[...classic[4].line].reduce((sum,k)=>sum+(k==='b'?0:classic[4].hp[k]),0);
+ const total=initial*1.19**n,weight=[...normal].reduce((sum,k)=>sum+base[k],0);
+ for(const k of Object.keys(base))if(k!=='b')hp[k]=Math.round(base[k]*total/weight);
+ if(phase===4)hp.b=Math.round(classic[4].hp.b*1.18**Math.min(n,5)*1.085**Math.min(10,Math.max(0,n-5))*1.14**Math.max(0,n-15));
+ const line=normal+(phase===4?'b':''),intro=phase===4?'b':normal[0];
+ return {...w,hp,line,intro,event,gap:Math.max(.48,.89-n*.021),tip:phase===4?'查寝到八成路程，室友会拦 4 秒并送一碗泡面。':enemyDefs[intro].counter};
 }
 function active(i){return waves[g.wave].event===events[i]}
 // 每日挑战以北京时间为界。日期、规则版和波次决定随机序列，不受音效、绘图、暂停影响。
-const version='0.9.0',rulesVersion='4';
+const version='0.10.0',rulesVersion='5';
 function dayAt(ms=Date.now()){return new Date(ms+28800000).toISOString().slice(0,10)}
 function validDay(d){return typeof d==='string'&&/^20\d\d-\d\d-\d\d$/.test(d)&&Number.isFinite(Date.parse(d))&&dayAt(Date.parse(d))===d&&d<=dayAt()}
 function seeded(day,salt){
@@ -434,7 +455,7 @@ function eventWaves(){
 function newGame(mode='classic',day=dayAt()){
  useCampus(mode);
  waves=mode==='night'?eventWaves():mode==='daily'?dailyWaves(day):mode==='endless'?[endlessWave(0)]:mode==='exam'?exam:classic;
- return {mode,day,chain:0,peak:0,lastKill:-10,hot:0,burstUsed:false,phase:'ready',wave:0,hp:100,gold:150,towers:Array(6).fill(null),mobs:[],flights:[],impacts:[],kills:0,spawned:0,next:0,remaining:0,time:0,bombs:1,boosts:[],id:0,ever:[false,false]}}
+ return {mode,day,skills:{},luck:mode==='daily'?day:String(Math.random()),freeSwap:true,swapped:false,dry:0,previousHand:[],hand:null,supplies:null,timers:{},chain:0,peak:0,lastKill:-10,hot:0,burstUsed:false,phase:'ready',wave:0,hp:100,gold:150,towers:Array(6).fill(null),mobs:[],flights:[],impacts:[],kills:0,spawned:0,next:0,remaining:0,time:0,bombs:1,boosts:[],id:0,ever:[false,false]}}
 let g=newGame();
 const has=id=>g.boosts.includes(id);
 const combo=n=>[recipes[n].a,recipes[n].b].every(type=>g.towers.some(t=>t?.type===type));
@@ -459,7 +480,7 @@ function sell(slot){const t=g.towers[slot];if(!t)return false;g.gold+=sellPrice(
 const reserves=[['cash','勤工俭学','获得 55 金币','coin'],['snack','夜宵补贴','获得 30 金币，修门 10 点','ramen'],['kit','维修工具','修门 25 点，满耐久改得 45 金币','shield'],['oil','备用电源','下一波所有装备攻速提高 15%','bolt'],['soup','加餐','下一波多一枚泡面炸弹','ramen'],['lens','望远镜','下一波全装备射程增加 18','moon']].map(([id,name,text,icon])=>({id,name,text,icon}));
 const supply=id=>[...boosts,...reserves].find(b=>b.id===id);
 function candidates(exclude=[]){
- const random=g.mode==='daily'?seeded(g.day,'gift'+g.wave):Math.random;
+ const random=seeded(g.luck,'gift'+g.wave+'/'+exclude.join(','));
  const pool=boosts.filter(b=>!has(b.id)&&(b.id!=='fix'||(g.mode!=='daily'&&g.hp<100))&&!exclude.includes(b.id));
  if(pool.length<3)pool.push(...reserves.filter(b=>!exclude.includes(b.id)));
  for(let i=pool.length-1;i>0;i--){const j=Math.floor(random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]]}
@@ -474,6 +495,7 @@ function gift(id){
  if(id==='kit'){if(g.hp===100)g.gold+=45;else g.hp=Math.min(100,g.hp+25)}
  if(g.mode==='endless')waves.push(endlessWave(g.wave+1));
  if(id==='money')g.gold+=90;if(id==='fix')g.hp=Math.min(100,g.hp+40);
+ g.hand=null;g.supplies=null;g.swapped=false;
  g.wave++;resetChain();g.phase='ready';g.spawned=0;g.remaining=0;g.bombs=maxBomb();
 }
 // 连击按战斗时钟计算。漏怪和重复结算都不能增加击退数，暂停不消耗时间。
@@ -489,7 +511,7 @@ function chainKill(e){
 }
 function launch(){
  if(g.phase!=='ready'||!g.towers.some(Boolean))return false;
- resetChain();g.phase='run';g.next=0;g.spawned=0;g.remaining=waves[g.wave].line.length;g.bombs=maxBomb();
+ resetChain();for(const id of Object.keys(trickPeriods))g.timers[id]=g.time+trickPeriods[id];g.phase='run';g.next=0;g.spawned=0;g.remaining=waves[g.wave].line.length;g.bombs=maxBomb();
  g.towers.forEach(t=>{if(t)t.cool=0});return true;
 }
 function spawn(){
@@ -514,15 +536,20 @@ function tickPoison(e,dt){
 // 护盾只消耗一次。炸弹与持续伤害不触发传单减伤。
 function hurt(e,n,equipment=true){
  if(e.hp<=0)return;
+ if(equipment&&e.k==='b')n*=1+stat('roll')/100;
  if(equipment&&e.shield){e.shield=false;n*=1-e.block;effect('text',e,'传单破了','#ffe78b')}
  if(equipment){e.tagged=true;if(e.armor)n=Math.max(1,n-e.armor)}
- e.hp-=n;e.hit=.09;checkRush(e);
+ e.hp-=n;e.hit=.09;
+ if(equipment&&e.k!=='b'&&e.hp>0&&e.hp*100<=e.max*stat('pass')){
+  e.hp=0;markImpact('shoe',e,42,e,'及格退课');
+ }
+ checkRush(e);
 }
 function checkRush(e){
  if(e.jump&&!e.jumped&&e.hp>0&&e.hp<=e.max/2){e.jumped=true;e.s=Math.min(lengthOfPath,e.s+e.jump);Object.assign(e,at(e.s));effect('text',e,'重连！','#99eaff')}
  if(e.rush&&!e.raging&&e.hp>0&&e.hp<=e.max/2){e.raging=true;effect('text',e,'心碎加速','#ffb4c6')}
 }
-function speedOf(e){return e.speed*(active(1)?1.12:1)*(e.sprint&&!e.tagged?e.sprint:1)*(e.escape&&e.s>=lengthOfPath*2/3?e.escape:1)*(e.raging?e.rush:1)*(e.haste?enemyDefs.s.boost:1)}
+function speedOf(e){return e.speed*(e.chill>0?1-stat('ice')/(e.k==='b'?200:100):1)*(active(1)?1.12:1)*(e.sprint&&!e.tagged?e.sprint:1)*(e.escape&&e.s>=lengthOfPath*2/3?e.escape:1)*(e.raging?e.rush:1)*(e.haste?enemyDefs.s.boost:1)}
 function updateAuras(){
  const leaders=g.mobs.filter(x=>x.hp>0&&x.aura);
  for(const e of g.mobs)e.haste=e.hp>0&&!e.aura&&e.k!=='b'&&leaders.some(x=>dist2(e,x)<=x.aura*x.aura);
@@ -542,6 +569,8 @@ function attack(t,targets){
  t.cool=cd(t);effect('shot',t,a,t.type);
  const linked=t.type===0?combo(0):t.type===1&&combo(1);
  for(const e of targets.slice(0,t.type===1?combat.fanCount:1))throwItem(t,e,t.type,n,p,linked,crit);
+ if(t.type===0&&stat('stamp')&&t.shots%stat('stamp')===0)g.flights[g.flights.length-1].stamp=true;
+ extraShots(t,a,n,p);
 }
 // 只保留最近的短时命中特效，按战斗时钟绘制，暂停时冻结。
 function markImpact(kind,center,r,from,label='',back=null){
@@ -553,13 +582,17 @@ function markImpact(kind,center,r,from,label='',back=null){
 function impact(f){
  const {target:a,type,n,p,linked,crit}=f;
  // 先固定命中点。目标半血前跳时，不能拖着整片眩晕或毒雾一起移动。
- if(a.escaped||(a.hp<=0&&type<2&&!(type===0&&linked)))return;
+ if(a.escaped||(a.hp<=0&&type<2&&!(type===0&&(linked||f.stamp))))return;
  const center=pt(a.x,a.y);
  if(crit&&a.hp>0)effect('text',center,'暴击！','#ffef77');
  if(type===0){
   if(a.hp>0){
    hurt(a,n);effect('burst',center,'#ffdb6e');
-   markImpact(f.ricochet?'bounce':'shoe',center,32,f,f.ricochet?'追魂弹射':'');
+   markImpact(f.ricochet?'bounce':'shoe',center,32,f,f.ricochet?'追魂弹射':f.tag||'');
+  }
+  if(f.stamp){
+   for(const e of g.mobs)if(e.hp>0&&dist2(center,e)<=98**2)hurt(e,n);
+   markImpact('shoe',center,98,f,'鞋底盖章');
   }
   if(linked){
    // 就近选第二只，等距时沿用当前队列顺序。二跳不能触发下一跳。
@@ -572,17 +605,30 @@ function impact(f){
   }
  }else if(type===1){
   hurt(a,n);if(linked&&a.hp>0)applyPoison(a,combat.gust*p,combat.gustTime);
+  if(a.hp>0&&a.poison>0&&stat('gas')){hurt(a,a.dot*stat('gas'),false);markImpact('storm',center,52,f,'顺风放毒')}
+  if(a.hp>0&&stat('ice')){a.chill=2;markImpact('wind',center,53,f,'空调外机')}
   a.s=Math.max(0,a.s-(a.knock??f.push));Object.assign(a,at(a.s));
   // 箭头沿实际退路绘制，免击退或卡在入口的怪物不显示虚假位移。
   const back=dist2(a,center)>0?Math.atan2(a.y-center.y,a.x-center.x):null;
   markImpact(linked?'storm':'wind',center,38,f,linked?'生化风暴':'',back);
  }else{
-  const book=type===2,zone=Number(f.boosted),radius=book?combat.bookRadius[zone]:combat.sockRadius;
+  const book=type===2,zone=Number(f.boosted),radius=book?combat.bookRadius[zone]+stat('wide'):combat.sockRadius;
   for(const e of g.mobs)if(e.hp>0&&dist2(center,e)<=radius**2){
-   hurt(e,n);if(book)stun(e,combat.stun[zone]);else if(e.hp>0)applyPoison(e,combat.toxin[zone]*p,combat.toxinTime);
+   hurt(e,n);if(book){if(!f.echo)stun(e,combat.stun[zone])}else if(e.hp>0)sockDose(e,zone,p);
   }
-  markImpact(book?'book':'sock',center,radius,f,f.boosted?(book?'远投强晕':'近投强毒'):'');
+  if(book&&!f.echo&&stat('copy')){
+   // 复印件独立瞄准落点，原怪物退场或跳跃也不跟随。
+   g.flights.push({...f,target:center,x:center.x,y:center.y-38,n:n*stat('copy')/100,age:0,duration:.5,echo:true,crit:false,tag:'复印机成精'});
+  }
+  if(!book&&stat('laundry')){
+   const nearby=g.mobs.filter(e=>e.hp>0&&dist2(center,e)>radius**2).sort((a,b)=>dist2(center,a)-dist2(center,b));
+   for(const e of nearby.slice(0,stat('laundry'))){sockDose(e,zone,p);markImpact('sock',e,34,center,'袜子串寝')}
+  }
+  markImpact(book?'book':'sock',center,radius,f,f.tag|| (f.boosted?(book?'远投强晕':'近投强毒'):''));
  }
+}
+function sockDose(e,zone,p){
+ applyPoison(e,combat.toxin[zone]*p+Math.min(e.max/100,80)*stat('sour'),combat.toxinTime);
 }
 function advanceFlights(dt){
  if(!g.flights.length)return;
@@ -590,6 +636,12 @@ function advanceFlights(dt){
  const flying=g.flights;g.flights=[];
  for(const f of flying){
   // 主目标被别的装备抢先击退时，课本和臭袜仍在最后的位置落地，只波及存活的邻居。
+  if(f.rain&&(f.target.escaped||f.target.hp<=0)){
+   const next=g.mobs.find(e=>e.hp>0&&!e.escaped);if(!next)continue;
+   const u=f.age/f.duration;
+   f.x+=(f.target.x-f.x)*u;f.y+=(f.target.y-f.y)*u;
+   f.duration=Math.max(.1,f.duration-f.age);f.age=0;f.target=next;
+  }
   if(f.target.escaped)continue;
   f.age+=dt;
   if(f.age+1e-8>=f.duration)impact(f);else g.flights.push(f);
@@ -597,7 +649,8 @@ function advanceFlights(dt){
 }
 function bomb(){
  if(g.phase!=='run'||g.bombs<1||!g.mobs.some(e=>e.hp>0))return false;
- g.bombs--;for(const e of g.mobs)if(e.hp>0){hurt(e,76+g.wave*28+e.max*.12,false);stun(e,.65);effect('burst',e,'#ffab51')}
+ g.bombs--;for(const e of g.mobs)if(e.hp>0){hurt(e,76+g.wave*28+e.max*(12+stat('soupBlast'))/100,false);stun(e,.65);effect('burst',e,'#ffab51')}
+ if(stat('soupBlast'))markImpact('shoe',pt(355,276),110,pt(355,276),'泡面加辣');
  effect('bomb',pt(355,276));return true;
 }
 // 固定时间步长更新怪物，先算中毒与到达，再发射，最后统一记击杀，避免一只怪多次掉金币。
@@ -611,18 +664,27 @@ function step(dt){
  updateAuras();
  for(const e of g.mobs){
   if(e.hp<=0)continue;
+  if(e.chill>0)e.chill-=dt;
   e.hit=Math.max(0,e.hit-dt);e.resist=Math.max(0,e.resist-dt);
   if(e.regen&&e.poison<=0)e.hp=Math.min(e.max,e.hp+dt*e.regen);
   if(e.poison>0)tickPoison(e,dt);
   if(e.hp<=0)continue;
   checkRush(e);if(e.stun>0)e.stun-=dt;else e.s+=speedOf(e)*dt;
   Object.assign(e,at(e.s));
-  if(e.s>=lengthOfPath){e.escaped=true;e.hp=0;const lost=Math.min(g.gold,e.drain||0);g.gold-=lost;
+  if(!e.blocked&&e.k!=='b'&&stat('gate')&&e.s>=lengthOfPath*.7){
+   e.blocked=true;e.stun=Math.max(e.stun,stat('gate'));markImpact('book',e,65,e,'门口罚站');
+  }
+  if(!e.blocked&&g.mode==='endless'&&e.k==='b'&&e.s>=lengthOfPath*.8){
+   e.blocked=true;e.guardUntil=g.time+4;e.stun=4;e.resist=4.48;g.bombs++;markImpact('book',e,95,e,'室友拦门！');
+  }
+  if(e.s>=lengthOfPath){
+   if(e.k==='b')g.lastBoss={hp:Math.ceil(e.hp),max:e.max};
+   e.escaped=true;e.hp=0;const lost=Math.min(g.gold,e.drain||0);g.gold-=lost;
    if(lost)effect('text',pt(e.x-86,e.y-22),'−'+lost+' 金币','#ffdb79');
    g.hp=Math.max(0,g.hp-e.hurt);effect('breach',e,e.hurt);if(g.hp<=0){g.cause=e.name;g.phase='lost';g.flights.length=0;g.impacts.length=0;return}}
  }
  g.mobs.sort((a,b)=>b.s-a.s);
- advanceFlights(dt);
+ advanceFlights(dt);tickTricks();
  for(const t of g.towers){
   if(!t)continue;t.cool-=dt;if(t.cool>0)continue;
   const targets=g.mobs.filter(e=>e.hp>0&&inRange(t,e));
@@ -734,10 +796,157 @@ function eachSection(section,visit){
 
 
 
+// 怪招独立于六个装备位。描述与实际战斗共享等级参数，稀有卡只有金色四种。
+const tricks=[
+ ['pair','拖鞋买一送一','shoe',[3,2,1],n=>`拖鞋每${n===1?'次':' '+n+' 次'}出手，补扔一只，伤害 60%。`,0],
+ ['stamp','鞋底盖章','shoe',[5,4,3],n=>`拖鞋每 ${n} 次出手，落点再炸一圈等额伤害。`,0],
+ ['ice','空调外机','fan',[12,20,28],n=>`风扇减速 ${n}% 持续 2 秒，阿姨效果减半。`,1],
+ ['gas','顺风放毒','fan',[1,1.5,2],n=>`风扇吹到中毒目标，追加 ${n} 秒毒伤，不消耗毒。`,1],
+ ['copy','复印机成精','book',[35,55,75],n=>`课本落地半秒后，原地再砸 ${n}% 伤害。`,2],
+ ['wide','全楼补考','book',[20,40,60],n=>`课本砸晕范围扩大 ${n} 格，远投照样加成。`,2],
+ ['sour','腌入味了','sock',[.6,1.2,1.8],n=>`臭袜每秒多毒 ${n}% 最大生命，最多 ${Math.round(n*80)} 点。`,3],
+ ['laundry','袜子串寝','sock',[1,2,3],n=>`臭袜命中后，向圈外最多 ${n} 只怪传毒。`,3],
+ ['alarm','早八连环闹钟','clock',[.6,1,1.4],n=>`每 8 秒震晕全场 ${n} 秒，阿姨有抗性。`],
+ ['roll','反向查寝','warden',[15,30,45],n=>`集火宿管阿姨，装备直接伤害提高 ${n}%。`],
+ ['pass','老师捞捞我','star',[5,10,15],n=>`装备命中后，普通怪剩血 ≤ ${n}% 时直接退课。`],
+ ['gate','门禁显灵','shield',[1,2,3],n=>`普通怪首次走完七成路程，原地罚站 ${n} 秒。`],
+ ['rain','万鞋归宗','shoe',[4,7,10],n=>`每 6 秒天降 ${n} 只拖鞋，追打领头怪，每只 85 伤害。`,null,true],
+ ['audit','全寝蹭课','book',[6,4,3],n=>`每件装备每 ${n} 次出手，附送一本能砸晕的课本。`,null,true],
+ ['soupBlast','泡面加辣','ramen',[3,5,7],n=>`泡面炸弹再扣生命上限的 ${n}%，每发都算。`,null,true],
+ ['dance','楼上在跳操','bolt',[4,7,10],n=>`每 10 秒震一次，全场掉 ${n}% 最大生命。`,null,true]
+].map(([id,name,icon,values,describe,type=null,rare=false])=>({id,name,icon,values,describe,type,rare}));
+const trickIndex=Object.fromEntries(tricks.map(t=>[t.id,t]));
+function trickCollection(data){
+ return new Set(Array.isArray(data)?data.filter(id=>typeof id==='string'&&Object.prototype.hasOwnProperty.call(trickIndex,id)):[]);
+}
+const rank=id=>g.skills[id]||0;
+const stat=id=>trickIndex[id].values[rank(id)-1]||0;
+const trickText=(t,level)=>t.describe(t.values[level-1]);
+const ownedTricks=()=>tricks.filter(t=>rank(t.id));
+const trickCount=()=>Object.values(g.skills).reduce((a,b)=>a+b,0);
+const relevant=t=>t.type===null||g.towers.some(a=>a?.type===t.type);
+const changingCost=()=>g.freeSwap?0:60;
+const nextCheck=()=>Math.ceil((g.wave+2)/5)*5;
+const guaranteed=()=>g.dry>=3||(g.wave+2)%5===0;
+// 每波只生成一次。先留一格给金卡，再兼顾升级、没见过的新招、能立即配合当前布防的牌。
+// 每日挑战的牌序不依赖塔位、渲染帧数和设备。换牌只消耗专用随机序列。
+function trickCards(exclude=[]){
+ const random=seeded(g.luck,'trick/'+g.wave+'/'+Number(g.swapped));
+ const pool=tricks.filter(t=>rank(t.id)<3&&!exclude.includes(t.id)),out=[];
+ function add(filter){
+  if(out.length>=3)return;
+  let options=pool.filter(t=>!out.includes(t)&&filter(t));if(!options.length)return;
+  const fresh=options.filter(t=>!g.previousHand.includes(t.id));if(fresh.length)options=fresh;
+  out.push(options[Math.floor(random()*options.length)]);
+ }
+ const gold=guaranteed()||random()<.18;
+ if(gold)add(t=>t.rare);
+ const common=t=>!t.rare;
+ const gear=t=>g.mode==='daily'?t.type===null:relevant(t);
+ if(!out.some(t=>rank(t.id)))add(t=>common(t)&&rank(t.id));
+ if(!out.some(t=>!rank(t.id))&&g.mode!=='daily')add(t=>common(t)&&!rank(t.id)&&t.type!==null&&gear(t));
+ if(!out.some(t=>!rank(t.id)))add(t=>common(t)&&!rank(t.id)&&gear(t));
+ if(!out.some(gear))add(t=>common(t)&&gear(t));
+ while(out.length<3){
+  const n=out.length;add(t=>common(t)&&!rank(t.id));if(n===out.length)add(common);
+  if(n===out.length)add(()=>true);if(n===out.length)break;
+ }
+ // 固定的金卡位置会让玩家误以为第一张总是更强。
+ for(let i=out.length-1;i>0;i--){const j=Math.floor(random()*(i+1));[out[i],out[j]]=[out[j],out[i]]}
+ return out;
+}
+function deal(){
+ if(g.phase!=='gift')return [];
+ if(!g.hand)g.hand=trickCards();
+ return g.hand;
+}
+function canSwap(){
+ if(g.phase!=='gift'||g.swapped||!g.hand?.length)return false;
+ const spare=tricks.filter(t=>rank(t.id)<3&&!g.hand.includes(t));
+ return spare.length>=3&&g.gold>=changingCost()+(g.towers.some(Boolean)?0:items[0].cost);
+}
+function swapCards(){
+ if(!canSwap())return false;
+ g.gold-=changingCost();g.freeSwap=false;g.swapped=true;
+ const old=g.hand.map(t=>t.id);g.hand=trickCards(old);
+ if(g.supplies)g.supplies=candidates(g.supplies.map(b=>b.id));
+ return true;
+}
+// 把补给与怪招作为同一个选择提交。拒绝重复点击、旧牌和过期的弹窗回调。
+function claimCard(index,hand,supplies){
+ if(g.phase!=='gift'||!hand||!supplies||g.hand!==hand||g.supplies!==supplies||!Number.isInteger(index))return false;
+ const t=hand[index],b=supplies[index];
+ if(!b||!supply(b.id)||has(b.id)||t&&rank(t.id)>=3)return false;
+ if(t)g.skills[t.id]=rank(t.id)+1;
+ g.previousHand=hand.map(x=>x.id);g.dry=hand.some(x=>x.rare)?0:g.dry+1;
+ gift(b.id);return true;
+}
+function chooseOffer(index,hand,supplies){
+ const t=hand?.[index];if(!claimCard(index,hand,supplies))return '';
+ return (t?`${t.name} ${rank(t.id)} 级 · `:'')+supplies[index].name;
+}
+function newOffers(){
+ if(g.phase!=='gift')return [];
+ deal();return g.supplies||(g.supplies=candidates());
+}
+function cardLine(t){
+ if(!t)return '补给';
+ const level=rank(t.id);return `${t.rare?'金卡 · ':''}${level?`升至 ${level+1} 级`:'新招'}`;
+}
+function briefSupply(b){
+ return {dmg:'伤害 +22%',rate:'攻速 +25%',reach:'射程 +30',money:'金币 +90',bomb:'每波两碗泡面',fix:'修门 +40',lucky:'每 4 击双倍',cash:'金币 +55',snack:'金币 +30 · 修门 +10',kit:g.hp===100?'金币 +45':'修门 +25',oil:'下波攻速 +15%',soup:'下波泡面 +1',lens:'下波射程 +18'}[b.id];
+}
+function wavePressure(){
+ const w=waves[g.wave];
+ if(g.mode!=='endless'||g.wave<5||g.phase!=='ready'||w.line.includes('b'))return '';
+ const total=wave=>[...wave.line].reduce((n,k)=>n+(k==='b'?0:wave.hp[k]),0);
+ const gain=Math.round((total(w)/total(waves[g.wave-1])-1)*100);
+ return `普通怪 × ${w.line.length} · 总血量较上波 +${gain}%`;
+}
+function bossTip(){
+ const w=waves[g.wave],boss=g.mobs.find(e=>e.k==='b'&&e.hp>0);
+ if(g.mode!=='endless'||!w.line.includes('b'))return '';
+ if(!boss)return `查寝 · 阿姨 ${w.hp.b} 血，留碗泡面！`;
+ if(boss.guardUntil>g.time+1e-8)return `室友拦门 ${Math.ceil(boss.guardUntil-g.time)} 秒 · ${g.bombs?'快放泡面！':'集中火力！'}`;
+ return `阿姨剩 ${Math.ceil(boss.hp/boss.max*100)}% 血 · 离门 ${Math.ceil((1-boss.s/lengthOfPath)*100)}%`;
+}
+function bossLoss(){
+ return g.lastBoss?`阿姨还剩 ${g.lastBoss.hp} 血（${Math.ceil(100*g.lastBoss.hp/g.lastBoss.max)}%）。${g.bombs?(g.mode==='endless'?'有泡面没用完，拦门时记得炸！':'等阿姨出现再用泡面炸弹！'):'试试反向查寝，或在门前加拖鞋。'}`:'';
+}
+// 额外攻击不增加出手次数，避免触发自身。延迟落点和周期技能都按战斗时钟推进。
+function trickShot(from,target,type,n,tag,delay=0){
+ throwItem(from,target,type,n,1,false,false);
+ const f=g.flights[g.flights.length-1];f.tag=tag;f.duration+=delay;return f;
+}
+function extraShots(t,a,n,p){
+ if(t.type===0&&stat('pair')&&t.shots%stat('pair')===0)trickShot(t,a,0,n*.6,'买一送一',.15);
+ if(stat('audit')&&t.shots%stat('audit')===0)trickShot(t,a,2,34*p,'全寝蹭课',.12);
+}
+const trickPeriods={alarm:8,rain:6,dance:10};
+function tickTricks(){
+ const a=g.mobs.find(e=>e.hp>0);if(!a)return;
+ for(const id of ['alarm','rain','dance']){
+  const value=stat(id);if(!value||g.time+1e-8<g.timers[id])continue;
+  g.timers[id]+=trickPeriods[id];
+  if(id==='rain'){
+   // 沿天台上沿展开扇面，绕开地图标题。追击沿直线飞行，便于换目标时保留当前位置。
+   for(let i=0;i<value;i++){
+    const f=trickShot(pt(30+(i+.5)*660/value,91),a,0,85,'万鞋归宗',.25+i*.045);
+    f.rain=true;
+   }
+  }else{
+   for(const e of g.mobs)if(e.hp>0){
+    if(id==='alarm')stun(e,value);else hurt(e,e.max*value/100,false);
+    markImpact(id==='alarm'?'book':'shoe',e,51,e,trickIndex[id].name);
+   }
+  }
+ }
+}
+
 // 网页和小游戏在同一逻辑坐标绘制。飞行进度只读战斗时钟，渲染不参与伤害或随机序列。
 function flightPoint(f,u){
  const {x,y,target,type}=f;
- const height=f.ricochet?18:[25,0,70,42][type];
+ const height=f.rain?0:f.ricochet?18:[25,0,70,42][type];
  return [x+(target.x-x)*u,y-9+(target.y-y)*u-4*u*(1-u)*height];
 }
 function drawWind(c,f,angle){
@@ -782,7 +991,7 @@ function drawFlights(c,atlas,reduce=false){
    const spin=type===0?Math.PI*2*u:type===2?-.58+u*1.48:Math.sin(u*Math.PI*2)*.8;
    c.rotate(spin*(f.target.x>f.x?1:-1));
   }
-  const size=(f.ricochet?51:[47,0,50,48][type])*(reduce?1:1+.13*Math.sin(u*Math.PI));
+  const size=(f.rain?59:f.ricochet?51:[47,0,50,48][type])*(reduce?1:1+.13*Math.sin(u*Math.PI));
   if(atlas)c.drawImage(atlas,type*100,0,100,100,-size/2,-size/2,size,size);
   else{c.fillStyle=color;c.beginPath();c.arc(0,0,8,0,Math.PI*2);c.fill()}
   c.restore();
@@ -828,7 +1037,7 @@ function drawImpacts(c,reduce){
   if(m.label){
    // 同一批怪同时中毒、击退或被砸晕时，给相邻的文字分行。
    const lx=Math.max(67,Math.min(653,x)),base=Math.max(34,y-52-(reduce?0:24*t));
-   const ly=[base,base-34,base-68,y+46,y+80].find(v=>v>=20&&v<=530&&!labels.some(q=>Math.abs(q.x-lx)<110&&Math.abs(q.y-v)<31));
+   const ly=[base,base-34,base-68,y+46,y+80].find(v=>v>=20&&v<=530&&(v>=87||lx<195||lx>525)&&!labels.some(q=>Math.abs(q.x-lx)<110&&Math.abs(q.y-v)<31));
    if(ly===undefined){c.restore();continue}
    labels.push({x:lx,y:ly});const xx=lx-x,yy=ly-y;
    c.globalAlpha=fade;c.font='900 24px sans-serif';c.textAlign='center';c.textBaseline='middle';c.strokeStyle=ink;c.lineWidth=7;c.fillStyle=color;
@@ -1210,8 +1419,14 @@ const store={
  get(key){try{return localStorage.getItem('404.'+key)}catch{return null}},
  set(key,value){try{localStorage.setItem('404.'+key,value);return true}catch{return false}}
 };
+// 图鉴只记曾经选过的技能编号，不保存局内等级或影响下一局抽取。
+const knownTricks=trickCollection(readJSON('tricks'));
+function learnTricks(){
+ for(const t of ownedTricks())knownTricks.add(t.id);
+ store.set('tricks',JSON.stringify([...knownTricks]));
+}
 const highKey='high.'+rulesVersion;
-const previousHigh=Math.max(0,...['high','high.3'].map(k=>Number(store.get(k))).filter(Number.isSafeInteger));
+const previousHigh=Math.max(0,...['high','high.3','high.4'].map(k=>Number(store.get(k))).filter(Number.isSafeInteger));
 let high=Number(store.get(highKey));
 if(!Number.isSafeInteger(high)||high<0)high=0;
 function remember(){
@@ -1227,7 +1442,7 @@ const medals={first:'首次守住五波',perfect:'满耐久通关',pair:'首次�
 const historyKey='scores.'+rulesVersion;
 const records=readJSON(historyKey)||{};
 // 旧版成绩单独保留，不参与新规则比较。成就可以沿用。
-const previous=[1,2,3].map(n=>readJSON('scores.'+n)||{});
+const previous=[1,2,3,4].map(n=>readJSON('scores.'+n)||{});
 const validMode=k=>Object.prototype.hasOwnProperty.call(campuses,k)||validDay(k);
 const stamps=new Set([records,...previous].flatMap(r=>Array.isArray(r.stamps)?r.stamps.filter(k=>typeof k==='string'&&validMode(k)):[]));
 const topChains=Object.fromEntries(Object.entries(records.chains||{}).filter(([k,v])=>validMode(k)&&Number.isSafeInteger(v)&&v>0));
@@ -3735,7 +3950,7 @@ let bannerId=0,modal='',hudKey='',ticking=0,clock=0;
 function notice(text,ms=1850){const el=$('#banner');el.hidden=false;el.textContent=text;clearTimeout(bannerId);bannerId=setTimeout(()=>el.hidden=true,ms)}
 function refreshHUD(force=false){
  const running=g.phase==='run',w=waves[g.wave],boss=g.mobs.find(e=>e.k==='b');
- const key=[g.phase,g.wave,g.chain,Math.ceil(g.hot),g.hp,g.gold,g.remaining,g.bombs,!!g.mobs.length,boss?Math.ceil(boss.hp):''].join('/');
+ const key=[g.phase,g.wave,g.chain,Math.ceil(g.hot),g.hp,g.gold,g.remaining,g.bombs,!!g.mobs.length,boss?Math.ceil(boss.hp):'',bossTip()].join('/');
  if(!force&&key===hudKey)return;hudKey=key;
  const fire=$('#comboFire');fire.hidden=!running||(!g.hot&&g.chain<2);
  fire.textContent=g.hot>0?`⚡ ${g.chain?g.chain+' 连击 · ':''}攻速 +30%　${Math.ceil(g.hot)}秒`:`${g.chain} 连击`;
@@ -3748,6 +3963,7 @@ function refreshHUD(force=false){
  $('#preview').setAttribute('aria-label',`查看${enemyDefs[w.intro].name}介绍`);
  document.querySelectorAll('[data-buy]').forEach((el,i)=>{el.classList.toggle('short',g.gold<items[i].cost);el.classList.toggle('chosen',selected===i);el.setAttribute('aria-pressed',selected===i)});
  const act=$('#go');act.classList.toggle('battle',running);act.disabled=g.phase!=='ready';
+ act.classList.toggle('danger',!!boss&&boss.s>=lengthOfPath*.7);
  act.innerHTML=running?(boss?`阿姨体力 ${Math.max(0,Math.ceil(boss.hp))}`:`剩余 ${g.remaining} / ${w.line.length} 只`):icon('play')+`第 ${g.wave+1} 波出击`;
  act.style.setProperty('--done',100*(boss?Math.max(0,boss.hp/boss.max):1-g.remaining/w.line.length)+'%');
  const skill=$('#skill'),ready=running&&g.bombs>0;skill.disabled=!ready;skill.classList.toggle('ready',ready);skill.classList.toggle('spent',running&&!ready);
@@ -3764,7 +3980,9 @@ function refreshHUD(force=false){
  else if(g.wave===0&&g.towers.filter(Boolean).length===1&&g.gold>=60)tip='还能再放一件！搭配装备可<b>激活组合</b>。';
  else if(g.wave===0)tip='准备好了！点<b>出击</b>，守住 404 寝室。';
  else tip=`<b>${w.name}</b> · ${g.wave===4?'给阿姨留一发泡面炸弹！':'点场上装备升级，或在空位增援。'}`;
- $('#hint').innerHTML=tip;
+ const warning=bossTip()||wavePressure();
+ if(warning&&(!t&&selected<0||boss?.s>=lengthOfPath*.7))tip=warning;
+ $('#hint').classList.toggle('alarm',tip===warning);$('#hint').innerHTML=tip;
 }
 function selectUI(){
  paintMap();
@@ -3775,11 +3993,11 @@ function selectUI(){
   el.setAttribute('aria-label',`${it.name}，${it.cost} 金币，${it.desc}，射程 ${range}`);
  });
  const t=g.towers[slot],inspect=$('#inspect');inspect.hidden=!t;$('#shop').hidden=!!t;
- $('#trayTitle').textContent=t?'装备详情':slot>=0?'选择装备':'寝室装备';
+ $('#trayTitle').textContent='怪招 '+ownedTricks().length;
  $('#recipes').textContent=slot>=0||selected>=0?'取消选择':'组合图鉴';
  if(t){
   const spec=items[t.type],next=t.level<3?` → ${rad({...t,level:t.level+1})}`:'';
-  const note=[combo(0)?`落点 ${combat.bounce} 格内弹射一次`:'放在前段，优先破盾',`最多 ${combat.fanCount} 只 · 基础击退 ${pushDistance(t.level)} 格`,`远投范围 ${combat.bookRadius[1]} · 晕 ${combat.stun[1]} 秒`,`近投毒伤 ${+(combat.toxin[1]*power(t)).toFixed(1)}/秒 · 持续 ${combat.toxinTime} 秒`][t.type];
+  const note=[combo(0)?`落点 ${combat.bounce} 格内弹射一次`:'放在前段，优先破盾',`最多 ${combat.fanCount} 只 · 基础击退 ${pushDistance(t.level)} 格`,`远投范围 ${combat.bookRadius[1]+stat('wide')} · 晕 ${combat.stun[1]} 秒`,`近投基础毒伤 ${+(combat.toxin[1]*power(t)).toFixed(1)}/秒 · 持续 ${combat.toxinTime} 秒`][t.type];
   inspect.innerHTML=icon(spec.icon,'art')+`<strong>${spec.name} <span style="color:#ffd259">${'★'.repeat(t.level)}</span></strong><p>${spec.desc} · 伤害 ${dmg(t)} · 射程 ${rad(t)}${next}<br>每 <span id="interval">${cd(t).toFixed(2)}</span> 秒攻击一次<br><span class="zone">${note}</span></p><div class="row"><button id="sell">回收 +${sellPrice(t)}</button><button id="upgrade">${t.level===3?'已满级':'升级 −'+upgradeCost(t)}</button></div>`;
   $('#sell').onclick=()=>{if(sell(slot)){selected=slot=-1;selectUI();blip(370,580)}};
   $('#upgrade').onclick=()=>{if(upgrade(slot)){effect('ring',g.towers[slot],59,'#ffde6a');blip(460,1020,.18);selectUI()}};
@@ -3829,7 +4047,7 @@ function initShop(){
  $('#pads').onpointerleave=()=>radiusAt(slot);
  $('#pads').onpointerout=e=>{if(!e.relatedTarget?.closest?.('[data-pad]'))radiusAt(slot)};
  $('#recipes').onclick=()=>slot>=0||selected>=0?resetSelection():recipeMenu();$('#combo').onclick=()=>recipeMenu();
- $('#invite').onclick=openInvite;
+ $('#trickBook').onclick=trickBook;$('#invite').onclick=openInvite;
  $('#pause').innerHTML=icon('pause');$('#pause').onclick=pause;$('#waveInfo').onclick=waveMenu;$('#help').onclick=help;
  setUpSound();enableInspect();
  $('#speed').onclick=()=>{speed=speed===1?2:1;$('#speed').textContent=speed+'×'};
@@ -3857,7 +4075,7 @@ function info(title,html){
  $('#dismiss').onclick=$('#resume').onclick=closeModal;
 }
 function help(){
- info('守住 404 寝室',`<p class="guide"><b>1　布防</b>　选装备再点地图上的加号，顺序也可以反过来。推荐位按当前空位和路线计算，也可自由布防。亮起的是可攻击路段，黄线表示强化区。距离按出手时计算，臭袜在 105 格内每秒基础毒伤 14 → 20，课本在 185 格外（含）眩晕 0.48 → 0.65 秒，范围 90 → 110。风扇升级推得更远，拖鞋快速追击。</p><p class="guide"><b>2　守门</b>　点出击后自动攻击，投掷物飞到才命中。每波可用泡面炸弹，战斗中也能升级。备战时回收返还全部金币，战斗中返还 75%。</p><p class="guide"><b>3　搭配</b>　两件匹配的装备同时在场就能激活组合，位置不限。每波结束可从三件随机补给里选一件。</p><p class="guide"><b>4　获胜</b>　无尽模式看最高到达波次，第二波起留意地图底部的事件提示。其他模式撑过五波且宿舍门还有耐久即可通关。最后一波被宿管阿姨查到会直接失败。</p><p class="guide"><b>5　情报</b>　每次击退后 2.4 秒内再击退就能连击。每波首次 5 连击，全寝装备攻速提升 30%，持续 4 秒。</p><p class="guide"><b>6　图鉴</b>　点路上的怪物可暂停查看特点。怪物图鉴能提前看完十一种烦恼。切到「期末周」迎战六种新烦恼。</p><p>音符控制配乐，喇叭控制音效。<br>电脑键盘用 P 暂停、B 放炸弹。</p>`);
+ info('守住 404 寝室',`<p class="guide"><b>1　布防</b>　选装备再点地图上的加号，顺序也可以反过来。推荐位按当前空位和路线计算，也可自由布防。亮起的是可攻击路段，黄线表示强化区。距离按出手时计算，臭袜在 105 格内每秒基础毒伤 14 → 20，课本在 185 格外（含）眩晕 0.48 → 0.65 秒，范围 90 → 110。风扇升级推得更远，拖鞋快速追击。</p><p class="guide"><b>2　守门</b>　点出击后自动攻击，投掷物飞到才命中。每波可用泡面炸弹，战斗中也能升级。备战时回收返还全部金币，战斗中返还 75%。</p><p class="guide"><b>3　搭配</b>　两件匹配的装备同时在场就能激活组合，位置不限。波后任选一张怪招并拿到附带的补给。每局首次换牌免费，之后每波可花 60 金币换一次。点「怪招」查看已学等级和图鉴。</p><p class="guide"><b>4　获胜</b>　无尽模式看最高到达波次，第二波起留意地图底部的事件提示。其他模式撑过五波且宿舍门还有耐久即可通关。阿姨撞门会直接失败。无尽每五波查寝，前一波有金卡。阿姨走完八成路程时，室友会拦 4 秒并送一碗泡面。</p><p class="guide"><b>5　情报</b>　每次击退后 2.4 秒内再击退就能连击。每波首次 5 连击，全寝装备攻速提升 30%，持续 4 秒。</p><p class="guide"><b>6　图鉴</b>　点路上的怪物可暂停查看特点。怪物图鉴能提前看完十一种烦恼。切到「期末周」迎战六种新烦恼。</p><p>音符控制配乐，喇叭控制音效。<br>电脑键盘用 P 暂停、B 放炸弹。</p>`);
 }
 function recipeMenu(){
  info('组合图鉴',`<p>两件装备同时在场即生效，位置不限。回收不影响已发出的攻击。</p>`+recipes.map((r,i)=>`<div class="choice"><div style="display:flex;align-items:center;gap:3px">${icon(items[r.a].icon)}${icon(items[r.b].icon)}</div><div><b>${r.name} · ${combo(i)?'已激活':'未激活'}</b><small>${items[r.a].name} ＋ ${items[r.b].name}<br>${r.text}</small></div></div>`).join(''));
@@ -3889,7 +4107,7 @@ function profile(k,live=null){
  const title=`${running?'战斗已暂停':'校园烦恼'} · ${set===waves?'':set===exam?'期末周':'经典'}第 ${wk+1} 波${live?' · 现场情报':''}`;
  show('info',`<button class="exit" aria-label="关闭" id="dismiss">×</button><div style="--tint:${d.color}"><p class="fieldnote">${title}</p><div class="dossier"><div class="avatar">${icon(d.icon)}</div><div><h2 id="heading">${d.name}</h2><span class="badge">${d.tag}</span></div></div><p class="voice">${d.quote}</p><p class="bio">${d.bio}</p></div>
  <div class="numbers"><span><small>${live?'当前生命':'生命上限'}</small><b>${hp}</b></span><span><small>移速</small><b>${description}</b></span><span><small>撞门</small><b>−${d.hurt}</b></span><span><small>击退金币</small><b>+${d.coin}</b></span></div>
- ${stats.length?`<p class="condition">${stats.join(' · ')}</p>`:''}<p class="note"><b>特点</b><span>${d.skill}</span></p><p class="note advice"><b>应对</b><span>${d.counter}</span></p>
+ ${stats.length?`<p class="condition">${stats.join(' · ')}</p>`:''}<p class="note"><b>特点</b><span>${d.skill}${k==='b'&&g.mode==='endless'?' 走到八成时室友会拦 4 秒，再送一碗泡面。':''}</span></p><p class="note advice"><b>应对</b><span>${d.counter}</span></p>
  <div class="flex dossierBtns"><button class="darkBtn" id="allFoes">${icon('list')}看图鉴</button><button id="resume" class="big">${icon('play')}${running?'继续战斗':'返回布防'}</button></div>`);
  $('#allFoes').onclick=waveMenu;$('#dismiss').onclick=$('#resume').onclick=closeModal;
 }
@@ -3912,17 +4130,37 @@ function enableInspect(){
 }
 
 function pause(){
- show('pause',`${icon('cat','fig')}<h2 id="heading">休息一下</h2><p>第 ${g.wave+1} 波　·　已击退 ${g.kills} 只怪物</p><p class="guide">已选补给　${g.boosts.map(id=>boosts.find(b=>b.id===id).name).join('、')||'暂无'}</p><button class="big" id="resume">继续游戏</button><div class="pair"><button class="darkBtn" id="restart">重新开局</button><button class="darkBtn" id="pauseInvite">邀请室友</button></div>`);
+ show('pause',`${icon('cat','fig')}<h2 id="heading">休息一下</h2><p>第 ${g.wave+1} 波　·　已击退 ${g.kills} 只怪物</p><p class="guide">本局怪招　${ownedTricks().map(t=>t.name+rank(t.id)+'级').join('、')||'暂无'}</p><p class="guide">已选补给　${g.boosts.map(id=>boosts.find(b=>b.id===id).name).join('、')||'暂无'}</p><button class="big" id="resume">继续游戏</button><div class="pair"><button class="darkBtn" id="restart">重新开局</button><button class="darkBtn" id="pauseInvite">邀请室友</button></div>`);
  $('#pauseInvite').onclick=openInvite;
  $('#resume').onclick=closeModal;$('#restart').onclick=()=>{
  show('confirm',`<h2 id="heading">重新开局？</h2><p>当前防线和本局补给会清空。</p><div class="pair"><button class="darkBtn" id="cancel">返回</button><button class="darkBtn" id="confirm">确认重开</button></div>`);
  $('#cancel').onclick=pause;$('#confirm').onclick=restart;
  };
 }
+function trickRow(t,selecting=false,b=null){
+ if(!t)return `<span class="token">${icon(b.icon)}</span><span><strong>${b.name}</strong><small>${b.text}</small></span>`;
+ const level=rank(t.id),next=selecting?level+1:level||1;
+ const badge=selecting?cardLine(t):level?`${level} 级${level===3?' · 满级':''}`:knownTricks.has(t.id)?'已收集':'未收集';
+ const line=b?`<span class="giftLine">＋ ${b.name} · ${briefSupply(b)}</span>`:level&&level<3?`<small class="dormant">下级 · ${trickText(t,level+1)}</small>`:'';
+ return `<span class="token">${icon(t.icon)}</span><span><strong>${t.name}<em>${badge}</em></strong><small>${trickText(t,next)}</small>${line}${!relevant(t)?`<span class="dormant">需布置${items[t.type].name}</span>`:''}</span>`;
+}
+function trickBook(){
+ const block=(title,arr)=>arr.length?`<h3>${title}</h3>`+arr.map(t=>`<div class="perk ${t.rare?'rare':''} ${knownTricks.has(t.id)?'':'locked'}">${trickRow(t)}</div>`).join(''):'';
+ info('寝室怪招',`<p>本机收集 ${knownTricks.size} / ${tricks.length} · 本局共 ${trickCount()} 级</p><p>波后选一张，效果自动生效。重复选可升至 3 级，不占装备位。重开只保留收集记录。</p><div class="catalog">${block('本局已学',ownedTricks())}${block('还没选到',tricks.filter(t=>!rank(t.id)))}</div>`);
+}
 function offer(){
- const pool=candidates();
- show('gift',`<h2 id="heading">第 ${g.wave+1} 波守住了！</h2><p>${g.burstUsed?'全寝爆发！':''}本波奖励 ${g.reward} 金币，选一份补给。</p>`+pool.slice(0,3).map(b=>`<button class="choice" data-gift="${b.id}">${icon(b.icon)}<span><b>${b.name}</b><small>${b.text}</small></span></button>`).join(''));
- document.querySelectorAll('[data-gift]').forEach(btn=>btn.onclick=()=>{gift(btn.dataset.gift);closeModal();clearBattle();resetSelection();notice('获得补给 · '+supply(btn.dataset.gift).name);blip(430,940,.18)});
+ const pool=newOffers(),hand=g.hand,check=g.mode==='endless'&&(g.wave+2)%5===0;
+ const heading=check?'查寝前，挑个绝招！':hand.length?['室友又出馊主意了','这次听谁的？','宿舍群有新消息'][g.wave%3]:'怪招全满，选个补给';
+ const cost=changingCost(),swap=g.swapped?'本波已换牌':cost?`换一批 −${cost}`:'免费换一批';
+ const note=check?'下波阿姨查寝，室友会拦她 4 秒并送泡面。':hand.length?'选一张，附赠补给。怪招不占位，最高 3 级。':'所有怪招均已升到 3 级。';
+ show('gift',`<div class="draft"><div class="receipt"><span>${g.burstUsed?'⚡ ':''}守住第 ${g.wave+1} 波 · +${g.reward} 金币</span><span>${hand.some(t=>t.rare)?'★ 金卡来了':g.mode==='endless'?`第 ${nextCheck()} 波查寝`:'本局限定'}</span></div><h2 id="heading" tabindex="-1" autofocus>${heading}</h2><p>${note}</p>`+pool.map((b,i)=>{
+  const t=hand[i];return `<button class="perk ${t?.rare?'rare':t&&rank(t.id)?'up':''}" data-gift="${b.id}" data-trick="${t?.id||''}">${trickRow(t,true,b)}</button>`;
+ }).join('')+`<footer><span>余额 <b>${g.gold}</b> 金币</span><button id="swap" ${canSwap()?'':'disabled'}>${swap}</button></footer></div>`);
+ $('#swap').onclick=()=>{if(g.hand===hand&&swapCards()){offer();blip(360,780,.12)}};
+ document.querySelectorAll('[data-gift]').forEach((btn,i)=>btn.onclick=()=>{
+  const line=chooseOffer(i,hand,pool);if(!line)return;
+  learnTricks();closeModal();clearBattle();resetSelection();notice(line,2200);blip(430,hand[i]?.rare?1350:940,.18);
+ });
 }
 function clearBattle(){particles.length=0;paintMobs();paintFX(0);$('#banner').hidden=true}
 function restart(mode){if(g.run)logPlay(g.logged?'retry':'abandon');g=newGame(typeof mode==='string'?mode:g.mode,typeof mode==='string'?dayAt():g.day);modeBar();closeModal();clearBattle();resetSelection()}
@@ -3932,7 +4170,7 @@ function result(){
  const title=won?(g.hp===100?'完美守住 404！':'天亮了，守住了！'):'宿舍门被撞开了';
  const names=recipes.filter((r,i)=>g.ever[i]).map(r=>r.name).join('、')||'无';
  const summary=`《宿舍保卫战》${layout.name} · 最高 ${g.peak} 连击！守住 ${wavesDone}${g.mode==='endless'?'':'/5'} 波，击退 ${g.kills} 只，宿舍门剩 ${g.hp} 点耐久。激活过的组合有 ${names}。${cause()}。${badge()}！\n${g.mode==='classic'?playUrl:challengeURL()}`;
- show('result',`${icon(won?'cat':(Object.values(enemyDefs).find(e=>e.name===g.cause)||enemyDefs[waves[g.wave].intro]).icon,'fig')}<h2 id="heading">${title}</h2><p>${won?'寝室群里多了三条消息「早餐我包了！」':g.wave===4?'试试在转角升级人字拖，给阿姨留一发泡面炸弹。':'试试先把人字拖和高数课本放在同一条防线上。'}</p><div class="stats">守住 <b>${wavesDone}${g.mode==='endless'?'':'/5'}</b> 波　·　击退 <b>${g.kills}</b> 只<br>门耐久 <b>${g.hp}/100</b>　·　战斗 <b>${Math.round(g.time)}</b> 秒<br>本局组合　<b>${names}</b><br>${layout.name}　<b>${g.peak} 连击${g.newChain?' · 新纪录':''}</b>${g.mode==='endless'?`<br>本局到达第 ${g.wave+1} 波 · 最高第 ${high} 波`:''}</div>${duel()}${eventSurvey()}<p>${cause()} · ${badge()}</p><div class="sealResult">${finishTitle()}</div><div class="pair"><button class="darkBtn" id="scoreCard">生成战绩卡</button><button class="big" style="margin:0;flex:1" id="retry">再来一局</button></div><div class="pair"><button class="darkBtn" id="copy">复制战绩</button><button class="darkBtn" id="resultInvite">邀请室友</button></div><button class="nextCampus" id="nextCampus">下一站 · ${campuses[nextCampus()].name}　›</button>`);
+ show('result',`${icon(won?'cat':(Object.values(enemyDefs).find(e=>e.name===g.cause)||enemyDefs[waves[g.wave].intro]).icon,'fig')}<h2 id="heading">${title}</h2><p>${won?'寝室群里多了三条消息「早餐我包了！」':bossLoss()||(g.wave===4?'试试在转角升级人字拖，给阿姨留一发泡面炸弹。':'试试先把人字拖和高数课本放在同一条防线上。')}</p><div class="stats">守住 <b>${wavesDone}${g.mode==='endless'?'':'/5'}</b> 波　·　击退 <b>${g.kills}</b> 只<br>门耐久 <b>${g.hp}/100</b>　·　战斗 <b>${Math.round(g.time)}</b> 秒<br>怪招 <b>${ownedTricks().length} 种 · 收集 ${knownTricks.size}/${tricks.length}</b><br>本局组合　<b>${names}</b><br>${layout.name}　<b>${g.peak} 连击${g.newChain?' · 新纪录':''}</b>${g.mode==='endless'?`<br>本局到达第 ${g.wave+1} 波 · 最高第 ${high} 波`:''}</div>${duel()}${eventSurvey()}<p>${cause()} · ${badge()}</p><div class="sealResult">${finishTitle()}</div><div class="pair"><button class="darkBtn" id="scoreCard">生成战绩卡</button><button class="big" style="margin:0;flex:1" id="retry">再来一局</button></div><div class="pair"><button class="darkBtn" id="copy">复制战绩</button><button class="darkBtn" id="resultInvite">邀请室友</button></div><button class="nextCampus" id="nextCampus">下一站 · ${campuses[nextCampus()].name}　›</button>`);
  $('#nextCampus').onclick=()=>restart(nextCampus());
  bindSurvey();$('#scoreCard').onclick=()=>{logPlay('card');showCard()};$('#resultInvite').onclick=openInvite;
  $('#retry').onclick=restart;$('#copy').onclick=async function(){try{await navigator.clipboard.writeText(summary);logPlay('copyScore');this.textContent='已复制战绩'}catch{if(!this.isConnected)return;let area=$('.copybox');if(!area){area=document.createElement('textarea');area.readOnly=true;area.className='copybox';area.value=summary;$('#sheet').append(area)}area.focus();area.select();this.textContent='请长按复制'}};
